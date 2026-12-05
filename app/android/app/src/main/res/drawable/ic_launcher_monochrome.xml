@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 13+ themed icon: the wordmark silhouette (drawable-nodpi/ic_launcher_mono.png),
+     generated from the brand name by tools/make_icons_v2.py. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/ic_launcher_mono"
+    android:gravity="fill" />

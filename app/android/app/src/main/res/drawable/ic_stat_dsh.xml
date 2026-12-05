@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status bar / notification small icon: flat white glyph, alpha only.
+     Source: drawable-nodpi/ic_stat_logo.png (tools/make_icons_v2.py). -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/ic_stat_logo"
+    android:gravity="fill" />

@@ -1,0 +1,66 @@
+# looongseek 改造记录
+
+> 基于 `ccch1mneyyy/dsh-Go`（AGPL-3.0）。本文件记录相对上游的全部改动，方便日后跟上游合并、也方便交代"改了什么"。
+
+## 版本线
+
+| 版本 | 内容 |
+|---|---|
+| 0.1.0 | 首次成功构建（原样，验证工具链） |
+| 0.1.1 | 改名 `looongseek`：applicationId `app.looongseek`、label、`AppInfo.name/wordmark`、l10n 155 处文案；生成 release keystore |
+| 0.2.0 | 首启生日信页面（一次性、`birthday_reveal_seen_v1`） |
+| 0.3.0 | 新图标（60 张位图）+ 生日信全文替换 + 日期记忆 |
+| 0.4.0 | 四套配色图标（Mist/Night/Frost/Ink）+ 单色主题图标 + 通知字标 + 生日信多语言表 |
+| 0.4.1 | 图标圆角透明区填充（避免启动器出现白角） |
+| 0.5.0 | 桌宠换成 `looong`（6 姿势 + 2 别名），删除原作者两套桌宠 |
+| 0.6.0 | 求 Star 贴纸、活动指示器（四角星四档）、品牌字标全部换成自有素材 |
+
+## 代码改动清单（相对上游）
+
+### 品牌与标识
+- `app/lib/state/app_info.dart`：`name` / `wordmark` → `looongseek`
+- `app/android/app/src/main/AndroidManifest.xml`：`android:label` → `looongseek`
+- `app/android/app/build.gradle.kts`：`applicationId` → `app.looongseek`（`namespace` 保持原值，避免重排 Kotlin 包路径）
+- `app/lib/l10n/parts/*.arb`：50 个文件、159 处 "DSH Go" → "looongseek"，经 `tool/l10n_merge.py` 重新生成
+
+### 生日惊喜
+- 新增 `app/lib/state/birthday_state.dart`：一次性标记 + 首次打开日期（`birthday_opened_on_v1`）+ `replay()`
+- 新增 `app/lib/ui/birthday/birthday_reveal_page.dart`：Gate + 信页（签名、日期、两个出口）
+- 新增 `app/lib/ui/birthday/birthday_letter.dart`：信件语言表（zh / en，缺语言回退 en）
+- 新增 `app/lib/l10n/parts/birthday_{zh,en}.arb`：按钮与提示文案
+- 改 `app/lib/ui/shell/root_gate.dart`：首页外包一层 `BirthdayRevealGate`
+- 新增 `app/test/birthday/birthday_reveal_test.dart`：手机尺寸不溢出、按钮只交还一次
+
+### 桌宠
+- 新增 `app/assets/pets/looong/`（8 张 PNG + pack.json）
+- 删除 `app/assets/pets/whale-girl/`、`app/assets/pets/deepy-whale/`
+- `app/pubspec.yaml`：宠物资源目录改为 `assets/pets/looong/`
+- `app/lib/pets/pet_prefs.dart`：`builtInPets` / `defaultPetId` → `looong`
+- `app/lib/ui/pets/pet_picker.dart`：名字表改为 `looong`
+- `app/lib/ui/companion/companion_chrome.dart`：`petPackProvider('looong')`
+- 测试：各处硬编码的 `deepy-whale` / `whale-girl` 改为 `looong`；`pet_pack_test` 的旧宠物断言换成新包的断言；`pet_pixel_test` 只保留整像素不变量
+
+### 图标
+- `app/android/.../res/mipmap-*/`：12 张位图 × 5 密度，全部由 `logo/applogo.png` 生成（`tools/make_icons_v2.py`）
+- 四套配色：Mist 原色 / Night 压暗偏蓝 / Frost 提亮偏冷 / Ink 全灰
+- `drawable/ic_launcher_monochrome.xml`、`drawable/ic_stat_dsh.xml`：改为位图引用（`drawable-nodpi/ic_launcher_mono.png`、`ic_stat_logo.png`）
+- 8 个 `mipmap-anydpi-v26/*.xml`：重新挂上 `<monochrome>` 图层
+
+### 其他素材
+- `app/assets/star/star_looong.webp` 替换 `star_whale.webp`；`star_prompt_dialog.dart` 的 `asset` 常量同步
+- `app/assets/whale/spark_1..4.png` + `whale.json` 替换鲸鱼尾巴；指示器代码无需改动（读 manifest）
+- `app/assets/brand/*.svg` 换成四角星字标；`app/tool/make_brand_mark.py` 生成的 `brand_glyph.g.dart` 重新生成；生成器加了 `ignore_for_file` 头
+
+## 工具链（本机）
+
+- Flutter **3.47.7**（与 CI 一致；3.50 会让 analyze 报 1463 条 material.dart 弃用）
+- JDK 17 便携版；Android SDK 在 `F:\android-sdk`；NDK 28.2.13676358
+- `F:\gradle-home` 作 Gradle 缓存，不占 C 盘
+- 运行时产物从官方 APK 解出（`runtime/out/arm64-v8a`），**免 Linux**：`check_runtime_bundle.py` 校验通过
+- `app/android/gradle.properties` 追加 `kotlin.incremental=false` + `in-process`（Windows 上 Kotlin 增量缓存会崩）
+
+## 已知问题
+
+1. 三条 golden/UI 测试在本机红：`pet_golden_test` 两条气泡 golden、`overlay_settings_tile_test` 的 refused 流程。根因是测试要 Linux 上的 Noto CJK 字体（这里用微软雅黑顶替），与改动无关。
+2. 桌宠 `drag`（被拎起）那张偏向"站着惊讶"，动态一般，可单独重跑。
+3. 生日信页尾那句"设置 › 关于 里还能看"已删；`replay()` 已就绪，但还没有设置入口。

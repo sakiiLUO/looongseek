@@ -1,0 +1,7 @@
+{
+  "hubPersonaScope": "人格作用范围",
+  "personaScopeGlobal": "每段对话都生效",
+  "personaScopeCompanion": "只在伙伴小屋生效",
+  "personaScopeOff": "关闭人格",
+  "searchKwPersonaScope": "人格,说话,语气,伙伴小屋,AGENTS"
+}
