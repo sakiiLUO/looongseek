@@ -3,10 +3,6 @@
 > 基于 [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) 改造的生日礼物应用。
 > 一个能陪你说话的手机 AI：有自己的人格，会记得你说过的话，也能当正常工具用。
 
-<p align="center">
-  <img src="docs/assets/readme-hero-looongseek.png" alt="looongseek" width="70%">
-</p>
-
 ## 这是什么
 
 looongseek 是一个 Android 应用（Flutter + 本机 DSH 引擎），它原本是 dsh-Go。这一份是在其基础上做的**个人改造版**：
