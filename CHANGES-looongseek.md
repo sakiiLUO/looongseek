@@ -64,3 +64,8 @@
 1. 三条 golden/UI 测试在本机红：`pet_golden_test` 两条气泡 golden、`overlay_settings_tile_test` 的 refused 流程。根因是测试要 Linux 上的 Noto CJK 字体（这里用微软雅黑顶替），与改动无关。
 2. 桌宠 `drag`（被拎起）那张偏向"站着惊讶"，动态一般，可单独重跑。
 3. 生日信页尾那句"设置 › 关于 里还能看"已删；`replay()` 已就绪，但还没有设置入口。
+
+## 隐私
+
+- 人格由真实聊天记录蒸馏；原始导出不进仓库，进仓库的只有 persona/ 下脱敏后的文件。
+- 脱敏规则见 persona/PRIVACY.md，脚本在 	ooling/redact_chat.py。
