@@ -1,0 +1,5 @@
+{
+  "androidShellErrorShizukuStartFailed": "Shizuku 通道没能起来。这台手机上（Android 16 / HyperOS 常见）它的特权服务会在启动时挂掉，换「自连 ADB」就能用。",
+  "androidShellShizukuFailedTitle": "Shizuku 连不上",
+  "androidShellUseAdb": "改用自连 ADB"
+}

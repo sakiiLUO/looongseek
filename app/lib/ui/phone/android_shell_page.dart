@@ -22,6 +22,13 @@ String androidShellErrorText(L10n l10n, String code) => switch (code) {
   'permissionRequired' => l10n.androidShellErrorPermissionRequired,
   'adbNotPaired' => l10n.androidShellErrorAdbNotPaired,
   'connectFailed' => l10n.androidShellErrorConnectFailed,
+  // Shizuku's user-service can die on the way up (Android 16 / HyperOS): say so,
+  // and point at 自连 ADB instead of a generic failure.
+  'bindTimeout' || 'bindFailed' || 'bindDispatchFailed' || 'noBinder' => l10n.androidShellErrorShizukuStartFailed,
+  'serviceUnavailable' => l10n.androidShellErrorShizukuStopped,
+  'permissionDenied' => l10n.androidShellErrorPermissionRequired,
+  'bindingBusy' || 'mainThread' || 'interrupted' => l10n.androidShellErrorBusy,
+  'probeRejected' => l10n.androidShellErrorProtocolMismatch,
   'identityChanged' => l10n.androidShellErrorIdentityChanged,
   'busy' => l10n.androidShellErrorBusy,
   'invalidArguments' => l10n.androidShellErrorInvalidArguments,
@@ -98,13 +105,37 @@ class _AndroidShellPageState extends ConsumerState<AndroidShellPage> {
     try {
       final result = await action();
       if (!mounted || operation != _operation) return;
-      setState(() => _errorCode = result.ok ? null : result.errorCode ?? 'invalidResponse');
+      final code = result.ok ? null : (result.errorCode ?? 'invalidResponse');
+      setState(() => _errorCode = code);
+      // A Shizuku channel that cannot come up is worth a way out, not a red line.
+      if (code != null && _status.backend == AndroidShellBackend.shizuku) {
+        unawaited(_offerAdbFallback(code));
+      }
       await _refresh();
     } finally {
       if (mounted && operation == _operation) setState(() => _busy = false);
     }
   }
 
+  /// Shizuku's user-service cannot come up on this phone (Android 16 / HyperOS do
+  /// this): offer 自连 ADB, which reaches the same privileged channel without it.
+  Future<void> _offerAdbFallback(String code) async {
+    final l10n = context.l10n;
+    final switchNow = await showAppDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l10n.androidShellShizukuFailedTitle),
+        content: Text(androidShellErrorText(l10n, code)),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(dialog).pop(false), child: Text(l10n.commonCancel)),
+          FilledButton(onPressed: () => Navigator.of(dialog).pop(true), child: Text(l10n.androidShellUseAdb)),
+        ],
+      ),
+    );
+    if (switchNow != true || !mounted) return;
+    await _run(() => _channel.configure(enabled: _status.enabled, backend: AndroidShellBackend.adb));
+    if (mounted) await _adbInput(pairing: false);
+  }
   Future<void> _toggle(bool enabled) => _run(() async {
     if (enabled) {
       final l10n = context.l10n;

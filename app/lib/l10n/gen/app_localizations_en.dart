@@ -1917,6 +1917,16 @@ class L10nEn extends L10n {
       'The outcome could not be confirmed. Verify it first; never automatically retry a dispatched command.';
 
   @override
+  String get androidShellErrorShizukuStartFailed =>
+      'Shizuku\'s privileged service could not start on this phone (common on Android 16 / HyperOS). 自连 ADB reaches the same channel without it.';
+
+  @override
+  String get androidShellShizukuFailedTitle => 'Shizuku won\'t connect';
+
+  @override
+  String get androidShellUseAdb => 'Use ADB instead';
+
+  @override
   String get birthdayStart => 'Open looongseek';
 
   @override

@@ -3452,6 +3452,24 @@ abstract class L10n {
   /// **'未能确认操作结果。先核实结果；已派发的命令不要自动重试。'**
   String get androidShellErrorUnknown;
 
+  /// No description provided for @androidShellErrorShizukuStartFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'Shizuku 通道没能起来。这台手机上（Android 16 / HyperOS 常见）它的特权服务会在启动时挂掉，换「自连 ADB」就能用。'**
+  String get androidShellErrorShizukuStartFailed;
+
+  /// No description provided for @androidShellShizukuFailedTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'Shizuku 连不上'**
+  String get androidShellShizukuFailedTitle;
+
+  /// No description provided for @androidShellUseAdb.
+  ///
+  /// In zh, this message translates to:
+  /// **'改用自连 ADB'**
+  String get androidShellUseAdb;
+
   /// No description provided for @birthdayStart.
   ///
   /// In zh, this message translates to:

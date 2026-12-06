@@ -1818,6 +1818,16 @@ class L10nZh extends L10n {
   String get androidShellErrorUnknown => '未能确认操作结果。先核实结果；已派发的命令不要自动重试。';
 
   @override
+  String get androidShellErrorShizukuStartFailed =>
+      'Shizuku 通道没能起来。这台手机上（Android 16 / HyperOS 常见）它的特权服务会在启动时挂掉，换「自连 ADB」就能用。';
+
+  @override
+  String get androidShellShizukuFailedTitle => 'Shizuku 连不上';
+
+  @override
+  String get androidShellUseAdb => '改用自连 ADB';
+
+  @override
   String get birthdayStart => '打开 looongseek';
 
   @override

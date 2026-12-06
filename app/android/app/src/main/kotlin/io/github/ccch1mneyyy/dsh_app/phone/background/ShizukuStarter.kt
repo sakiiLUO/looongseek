@@ -155,7 +155,7 @@ class ShizukuStarter(
             }
         }
         try {
-            previous?.await(15, TimeUnit.SECONDS)?.let { return connectFailed(it) }
+            previous?.await(8, TimeUnit.SECONDS)?.let { return connectFailed(it) }
         } catch (_: InterruptedException) {
             Thread.currentThread().interrupt()
             return connectFailed("interrupted")
@@ -197,7 +197,7 @@ class ShizukuStarter(
                     }
                 else owner.latch.countDown()
             }) return connectFailed("bindDispatchFailed")
-            if (!owner.latch.await(15, TimeUnit.SECONDS)) return connectFailed("bindTimeout")
+            if (!owner.latch.await(8, TimeUnit.SECONDS)) return connectFailed("bindTimeout")
             val binder = synchronized(guard) {
                 if (!owner.valid || !owner.mayStart()) return connectFailed("cancelled")
                 owner.bindFailure?.let { return connectFailed(it) }
