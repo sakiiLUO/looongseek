@@ -1,0 +1,7 @@
+{
+  "hubPersonaScope": "인격 적용 범위",
+  "personaScopeGlobal": "모든 대화",
+  "personaScopeCompanion": "컴패니언 룸에서만",
+  "personaScopeOff": "끄기",
+  "searchKwPersonaScope": "인격,말투,어조,컴패니언 룸,AGENTS"
+}

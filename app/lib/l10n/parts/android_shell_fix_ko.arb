@@ -1,0 +1,5 @@
+{
+  "androidShellErrorShizukuStartFailed": "이 휴대폰에서 Shizuku 특권 서비스가 시작되지 못했어요(Android 16 / HyperOS에서 흔함). 「自连 ADB」로 같은 권한을 쓸 수 있어요.",
+  "androidShellShizukuFailedTitle": "Shizuku에 연결할 수 없어요",
+  "androidShellUseAdb": "自连 ADB 사용"
+}

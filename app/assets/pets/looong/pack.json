@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "id": "looong",
+  "name": "looong",
+  "author": "looongseek",
+  "license": "All rights reserved",
+  "pixelArt": false,
+  "scale": 1,
+  "canvas": {
+    "w": 96,
+    "h": 96
+  },
+  "anchor": {
+    "x": 48.0,
+    "baseline": 92
+  },
+  "contentBox": {
+    "x": 4,
+    "y": 4,
+    "w": 88,
+    "h": 88
+  },
+  "animations": {
+    "idle": {
+      "sheet": "idle.png",
+      "frameW": 96,
+      "frameH": 96,
+      "cols": 2,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "loop": true,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 900
+        },
+        {
+          "i": 1,
+          "ms": 900
+        }
+      ]
+    },
+    "happy": {
+      "sheet": "happy.png",
+      "frameW": 96,
+      "frameH": 96,
+      "cols": 1,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "loop": true,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 600
+        }
+      ]
+    },
+    "thinking": {
+      "sheet": "thinking.png",
+      "frameW": 96,
+      "frameH": 96,
+      "cols": 1,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "loop": true,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 600
+        }
+      ]
+    },
+    "typing": {
+      "sheet": "typing.png",
+      "frameW": 96,
+      "frameH": 96,
+      "cols": 1,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "loop": true,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 600
+        }
+      ]
+    },
+    "sleeping": {
+      "sheet": "sleeping.png",
+      "frameW": 96,
+      "frameH": 96,
+      "cols": 1,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "loop": true,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 600
+        }
+      ]
+    },
+    "drag": {
+      "sheet": "drag.png",
+      "frameW": 96,
+      "frameH": 96,
+      "cols": 2,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "loop": true,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 260
+        },
+        {
+          "i": 1,
+          "ms": 260
+        }
+      ]
+    },
+    "poke-left": {
+      "sheet": "happy.png",
+      "frameW": 96,
+      "frameH": 96,
+      "cols": 1,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "loop": false,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 700
+        }
+      ]
+    },
+    "tickle": {
+      "sheet": "happy.png",
+      "frameW": 96,
+      "frameH": 96,
+      "cols": 1,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "loop": false,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 700
+        }
+      ]
+    }
+  },
+  "states": {
+    "idle": [
+      "idle"
+    ],
+    "thinking": [
+      "thinking"
+    ],
+    "working": [
+      "typing"
+    ],
+    "juggling": [
+      "typing"
+    ],
+    "error": [
+      "thinking"
+    ],
+    "attention": [
+      "happy"
+    ],
+    "notification": [
+      "happy"
+    ],
+    "sweeping": [
+      "typing"
+    ],
+    "carrying": [
+      "typing"
+    ],
+    "sleeping": [
+      "sleeping"
+    ],
+    "waking": [
+      "sleeping"
+    ],
+    "roam": [
+      "idle"
+    ]
+  },
+  "reactions": {
+    "tapLeft": [
+      "happy",
+      "poke-left"
+    ],
+    "tapRight": [
+      "happy",
+      "poke-left"
+    ],
+    "tickle": [
+      "tickle",
+      "happy"
+    ],
+    "drag": "drag"
+  }
+}

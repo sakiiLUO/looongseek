@@ -1,0 +1,7 @@
+{
+  "hubPersonaScope": "Область персоны",
+  "personaScopeGlobal": "В каждом разговоре",
+  "personaScopeCompanion": "Только в комнате компаньона",
+  "personaScopeOff": "Выключена",
+  "searchKwPersonaScope": "персона,голос,тон,комната компаньона,AGENTS"
+}

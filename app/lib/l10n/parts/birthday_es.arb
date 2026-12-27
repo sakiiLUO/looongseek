@@ -1,0 +1,11 @@
+{
+  "birthdayStart": "Abrir looongseek",
+  "birthdaySkip": "Más tarde",
+  "birthdayHint": "Esta carta solo aparece una vez.",
+  "birthdayVideoHeading": "Y hay un vídeo para ti",
+  "birthdayVideoHint": "Toca para reproducir; tiene sonido",
+  "birthdayVideoUnavailable": "No se pudo abrir ese vídeo",
+  "birthdayReplayTitle": "Volver a leer la carta de cumpleaños",
+  "birthdayReplaySubtitle": "Lo que te escribieron ese día sigue aquí",
+  "searchKwBirthday": "cumpleaños,regalo,sorpresa,sobre"
+}

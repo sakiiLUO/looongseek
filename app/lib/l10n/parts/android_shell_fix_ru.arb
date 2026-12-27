@@ -1,0 +1,5 @@
+{
+  "androidShellErrorShizukuStartFailed": "Привилегированный сервис Shizuku не смог запуститься на этом телефоне (часто на Android 16 / HyperOS). «自连 ADB» даёт тот же канал без него.",
+  "androidShellShizukuFailedTitle": "Shizuku не подключается",
+  "androidShellUseAdb": "Использовать ADB"
+}

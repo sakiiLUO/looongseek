@@ -1,0 +1,7 @@
+{
+  "hubPersonaScope": "Persona scope",
+  "personaScopeGlobal": "Every conversation",
+  "personaScopeCompanion": "Companion room only",
+  "personaScopeOff": "Off",
+  "searchKwPersonaScope": "persona,voice,tone,companion room,AGENTS"
+}

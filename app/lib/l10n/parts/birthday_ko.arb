@@ -1,0 +1,11 @@
+{
+  "birthdayStart": "looongseek 열기",
+  "birthdaySkip": "나중에",
+  "birthdayHint": "이 편지는 한 번만 보여요.",
+  "birthdayVideoHeading": "너에게 보내는 영상도 있어",
+  "birthdayVideoHint": "탭해서 재생 (소리가 나요)",
+  "birthdayVideoUnavailable": "이 영상을 열지 못했어요",
+  "birthdayReplayTitle": "생일 편지 다시 보기",
+  "birthdayReplaySubtitle": "그날 너에게 쓴 말은 여기 그대로 있어",
+  "searchKwBirthday": "생일,선물,깜짝,소개"
+}

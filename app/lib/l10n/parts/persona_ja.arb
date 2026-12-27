@@ -1,0 +1,7 @@
+{
+  "hubPersonaScope": "人格の適用範囲",
+  "personaScopeGlobal": "すべての会話",
+  "personaScopeCompanion": "コンパニオンルームのみ",
+  "personaScopeOff": "オフ",
+  "searchKwPersonaScope": "人格,話し方,口調,コンパニオンルーム,AGENTS"
+}

@@ -1,0 +1,11 @@
+{
+  "birthdayStart": "looongseek を開く",
+  "birthdaySkip": "あとで",
+  "birthdayHint": "この手紙は一度だけ表示されます。",
+  "birthdayVideoHeading": "あなたへの動画もあります",
+  "birthdayVideoHint": "タップして再生（音が出ます）",
+  "birthdayVideoUnavailable": "この動画を開けませんでした",
+  "birthdayReplayTitle": "誕生日の手紙をもう一度読む",
+  "birthdayReplaySubtitle": "あの日あなたに書いた言葉は、ずっとここにあります",
+  "searchKwBirthday": "誕生日,プレゼント,サプライズ,について"
+}

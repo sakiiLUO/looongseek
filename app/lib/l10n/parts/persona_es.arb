@@ -1,0 +1,7 @@
+{
+  "hubPersonaScope": "Alcance de la personalidad",
+  "personaScopeGlobal": "En todas las conversaciones",
+  "personaScopeCompanion": "Solo en la sala de compañía",
+  "personaScopeOff": "Desactivada",
+  "searchKwPersonaScope": "personalidad,voz,tono,sala de compañía,AGENTS"
+}

@@ -1,0 +1,11 @@
+{
+  "birthdayStart": "Открыть looongseek",
+  "birthdaySkip": "Позже",
+  "birthdayHint": "Это письмо показывается только один раз.",
+  "birthdayVideoHeading": "И ещё есть видео для тебя",
+  "birthdayVideoHint": "Нажми, чтобы включить — со звуком",
+  "birthdayVideoUnavailable": "Не удалось открыть это видео",
+  "birthdayReplayTitle": "Перечитать письмо с днём рождения",
+  "birthdayReplaySubtitle": "То, что тебе написали в тот день, всё ещё здесь",
+  "searchKwBirthday": "день рождения,подарок,сюрприз,о приложении"
+}

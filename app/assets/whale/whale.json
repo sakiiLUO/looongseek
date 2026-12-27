@@ -1,0 +1,35 @@
+{
+  "frameWidth": 120,
+  "frameHeight": 96,
+  "columns": 6,
+  "levels": [
+    {
+      "level": 1,
+      "image": "spark_1.png",
+      "frames": 1,
+      "frameMs": 0,
+      "source": "looong sparkle"
+    },
+    {
+      "level": 2,
+      "image": "spark_2.png",
+      "frames": 24,
+      "frameMs": 40,
+      "source": "looong sparkle"
+    },
+    {
+      "level": 3,
+      "image": "spark_3.png",
+      "frames": 24,
+      "frameMs": 35,
+      "source": "looong sparkle"
+    },
+    {
+      "level": 4,
+      "image": "spark_4.png",
+      "frames": 36,
+      "frameMs": 22,
+      "source": "looong sparkle"
+    }
+  ]
+}
