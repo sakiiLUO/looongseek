@@ -9,6 +9,7 @@ export 'frame_clock.dart';
 export 'glass.dart';
 export 'highlight_theme.dart';
 export 'ink_glow.dart';
+export 'liquid_glass.dart';
 export 'motion.dart';
 export 'oklch.dart';
 export 'page_transitions.dart';

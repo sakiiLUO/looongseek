@@ -114,3 +114,14 @@
 - `app/assets/tavern/sample_innkeeper.json` 的 creator / creator_notes 改名
 - `app/assets/whale_island/index.html` 里的显示名 → looongseek
 - 2.3.6 与 2.3.7 除上述文案外与 2.3.5 一致
+## 3.0.0 Liquid Glass 视觉重构（2027-01-01）
+
+详见 `docs/liquid-glass.md`。改的是材质与主题,不改业务逻辑与功能。
+
+- `themes/surfaces.dart`:`GlassStyle` 新增 `sheen`(光学层强度);`DshSurfaces.light/dark` 重写为 Liquid Glass 配方
+  (chrome 模糊 24 / 透色 1.5 / 双层投影;sheet 模糊 30–32;card、pill 带轻光学层;深色单独设计)
+- `ui/theme/liquid_glass.dart`(新):`LiquidGlassTokens` 设计令牌(材质/光学/阴影/动效)
+- `ui/theme/glass.dart`(新):`GlassSheenPainter` —— 左上镜面高光、斜向流光、内侧反光、右下色散;`GlassSurface` 在 sheen>0 时自动叠加
+- `ui/theme/app_theme.dart`:对话框(Glass Strong 半透明 + 抬升投影)、弹出菜单、菜单、底部弹层的材质令牌
+- `test/theme/liquid_glass_test.dart`(新):材质带 sheen、模糊关闭时 fallback 不透明、GlassSurface 挂上光学层
+- 覆盖范围:173 处 `GlassSurface`、239 处 `showAppSheet`、140 处 `AlertDialog` 自动沿用统一材质

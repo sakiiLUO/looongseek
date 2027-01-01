@@ -22,6 +22,7 @@
 - **自有视觉** — 应用图标四套配色（Mist / Night / Frost / Ink）、Android 13 主题图标与通知小图标（四角星 + 点）、桌宠 `looong`、求 Star 贴纸、活动指示器、品牌字标
 - **生日信与视频** — 首次启动呈现一封手写信；信可重读，视频只播一次
 - **可演化的人格** — 由真实聊天记录蒸馏出的说话风格，常驻系统提示；可在设置里切换作用域，并能在对话中持续补充新习惯
+- **Liquid Glass 材质系统** — 半透明玻璃 + 背景模糊 + 镜面高光 / 斜向流光 / 内侧反光 / 色散微光;深浅两套配方与完整降级([规范](docs/liquid-glass.md))
 - **完整的上游能力** — 多模型对话、插件与创意工坊、SSH / 远程、Skydive 后台屏与手机操控、六语界面
 
 > **改编声明**：looongseek 改编自 [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go)（AGPL-3.0），与原作者及上游项目没有隶属关系。
@@ -52,10 +53,10 @@
 
 |  |  |
 |---|---|
-| 最新版本 | [v2.3.7](https://github.com/sakiiLUO/looongseek/releases/latest) |
-| 安装包 | [looongseek-2.3.7-arm64.apk](https://github.com/sakiiLUO/looongseek/releases/download/v2.3.7/looongseek-2.3.7-arm64.apk)（约 294 MB） |
+| 最新版本 | [v3.0.0](https://github.com/sakiiLUO/looongseek/releases/latest) |
+| 安装包 | [looongseek-3.0.0-arm64.apk](https://github.com/sakiiLUO/looongseek/releases/download/v3.0.0/looongseek-3.0.0-arm64.apk)（约 294 MB） |
 | 系统要求 | Android 8.0（API 26）及以上，arm64-v8a |
-| SHA-256 | `9016b1abf03999046ab92004d1b0b996a6a60490054f073351f48cf4bb355323` |
+| SHA-256 | `afbd8584781c8c7fa64b950339295eadc114f02b5dc0a38667549636862476f2` |
 | 签名证书 | `CN=looongseek` · SHA-256 `C2:AA:17:26:27:E7:BD:7A:05:87:CE:5C:EA:F3:8F:F3:BC:D8:4B:6A:8A:00:A6:80:CC:CF:55:5D:F1:84:E7:29` |
 | 校验文件 | 同一 Release 内的 `SHA256SUMS` 与 `update.json` |
 
@@ -64,7 +65,7 @@
 3. 开始对话。
 
 > 覆盖安装请使用**同一签名**的安装包；更换签名只能卸载重装，会清掉应用数据。
-> **应用内更新**：从 2.3.7 起，「检查更新」读取本仓库 Releases 的 `update.json`，可以直接下载新版本（同一签名可覆盖安装）。更早的版本请手动下载 APK 覆盖安装一次。
+> **应用内更新**：从 3.0.0 起，「检查更新」读取本仓库 Releases 的 `update.json`，可以直接下载新版本（同一签名可覆盖安装）。更早的版本请手动下载 APK 覆盖安装一次。
 
 ## 从源码构建
 
@@ -98,7 +99,7 @@ flutter analyze
 flutter test
 
 cd ..
-./tooling/build-apk.sh --no-companion --build-name 2.3.7
+./tooling/build-apk.sh --no-companion --build-name 3.0.0
 # 产物：app/build/app/outputs/flutter-apk/app-arm64-release.apk
 ```
 

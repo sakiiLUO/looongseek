@@ -32,6 +32,7 @@ class GlassStyle {
     this.saturation = 1,
     this.hairlineWidth = 0.5,
     this.shadows = const [],
+    this.sheen = 0,
   });
 
   /// 开启模糊时的填充(带透明度)。
@@ -57,6 +58,12 @@ class GlassStyle {
   /// 只画在形状**外部**的投影(玻璃内部不被阴影弄脏)。
   final List<BoxShadow> shadows;
 
+  /// Liquid Glass 的光学层强度(0 = 关)。>0 时在填充之上再叠一层:左上镜面高光、
+  /// 斜向流光、内侧边缘反光与右下角的色散微光 —— 让表面有厚度、会呼吸。
+  /// 只作用于默认主题([DshSurfaces.light] / [DshSurfaces.dark]);纸张 / 描边等
+  /// 非玻璃预设保持 0,不会被硬套一层高光。
+  final double sheen;
+
   bool get blurs => blurSigma > 0;
 
   GlassStyle copyWith({
@@ -68,6 +75,7 @@ class GlassStyle {
     double? saturation,
     double? hairlineWidth,
     List<BoxShadow>? shadows,
+    double? sheen,
   }) {
     return GlassStyle(
       fill: fill ?? this.fill,
@@ -78,6 +86,7 @@ class GlassStyle {
       saturation: saturation ?? this.saturation,
       hairlineWidth: hairlineWidth ?? this.hairlineWidth,
       shadows: shadows ?? this.shadows,
+      sheen: sheen ?? this.sheen,
     );
   }
 
@@ -91,6 +100,7 @@ class GlassStyle {
       saturation: lerpDouble(a.saturation, b.saturation, t)!,
       hairlineWidth: lerpDouble(a.hairlineWidth, b.hairlineWidth, t)!,
       shadows: BoxShadow.lerpList(a.shadows, b.shadows, t) ?? const [],
+      sheen: lerpDouble(a.sheen, b.sheen, t)!,
     );
   }
 
@@ -104,11 +114,21 @@ class GlassStyle {
       other.rim == rim &&
       other.blurSigma == blurSigma &&
       other.saturation == saturation &&
+      sheen == other.sheen &&
       listEquals(other.shadows, shadows);
 
   @override
-  int get hashCode =>
-      Object.hash(fill, fallbackFill, hairline, hairlineWidth, rim, blurSigma, saturation, Object.hashAll(shadows));
+  int get hashCode => Object.hash(
+    fill,
+    fallbackFill,
+    hairline,
+    hairlineWidth,
+    rim,
+    blurSigma,
+    saturation,
+    Object.hashAll(shadows),
+    sheen,
+  );
 }
 
 /// 页面材质扩展:背景渐变、光晕、用户气泡、四种玻璃。
@@ -218,109 +238,125 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
     GlassTier.pill => pill,
   };
 
-  /// 浅色:晨雾渐变 + 白玻璃。渐变、阴影、实色兜底跟配色的中性色走;
-  /// 玻璃本身是白的,高光也是白的 —— 换了配色,玻璃还是玻璃。
+  /// Liquid Glass 浅色:冷雾渐变上的通透水玻璃。更高模糊、更高透色饱和度、
+  /// 更亮的边缘高光与双层柔和投影;卡片也带上一层极轻的光学层(sheen)。
   factory DshSurfaces.light(AppAccent accent, {bool blurEnabled = true, bool hasWallpaper = false}) {
     final n = NeutralTones.forAccent(accent);
     final ink = n.shadowInk;
     const white = Color(0xFFFFFFFF);
+    final glow = accent.glow;
+    Color glassTint(double t) => Color.lerp(white, glow, t)!;
     return DshSurfaces(
       backdropTop: n.mistTop,
       backdropBottom: n.mistBottom,
-      glowPrimary: accent.glow.withValues(alpha: 0.42),
-      glowSecondary: accent.haze.withValues(alpha: 0.38),
+      glowPrimary: glow.withValues(alpha: 0.50),
+      glowSecondary: accent.haze.withValues(alpha: 0.44),
       userBubble: accent.bubble,
       onUserBubble: n.ink,
-      scrim: n.scrim.withValues(alpha: 0.32),
+      scrim: n.scrim.withValues(alpha: 0.30),
       accent: accent,
       blurEnabled: blurEnabled,
       hasWallpaper: hasWallpaper,
       chrome: GlassStyle(
-        fill: white.withValues(alpha: 0.70),
-        fallbackFill: n.mistLowest.withValues(alpha: 0.96),
-        hairline: ink.withValues(alpha: 0.08),
-        rim: white.withValues(alpha: 0.85),
-        blurSigma: 18,
-        saturation: 1.3,
+        fill: glassTint(0.05).withValues(alpha: 0.58),
+        fallbackFill: glassTint(0.04).withValues(alpha: 0.96),
+        hairline: ink.withValues(alpha: 0.07),
+        rim: white.withValues(alpha: 0.95),
+        blurSigma: 24,
+        saturation: 1.5,
+        sheen: 0.9,
         shadows: [
-          BoxShadow(color: ink.withValues(alpha: 0.08), blurRadius: 24, offset: const Offset(0, 8)),
-          BoxShadow(color: ink.withValues(alpha: 0.05), blurRadius: 3, offset: const Offset(0, 1)),
+          BoxShadow(color: ink.withValues(alpha: 0.10), blurRadius: 28, offset: const Offset(0, 10)),
+          BoxShadow(color: ink.withValues(alpha: 0.05), blurRadius: 4, offset: const Offset(0, 1)),
         ],
       ),
       sheet: GlassStyle(
-        fill: n.mistLow.withValues(alpha: 0.82),
+        fill: glassTint(0.04).withValues(alpha: 0.80),
         fallbackFill: n.mistLow,
-        hairline: ink.withValues(alpha: 0.07),
-        rim: white.withValues(alpha: 0.90),
-        blurSigma: 24,
-        saturation: 1.4,
-        shadows: [BoxShadow(color: ink.withValues(alpha: 0.10), blurRadius: 32, offset: const Offset(0, 8))],
+        hairline: ink.withValues(alpha: 0.06),
+        rim: white.withValues(alpha: 0.96),
+        blurSigma: 30,
+        saturation: 1.55,
+        sheen: 0.75,
+        shadows: [BoxShadow(color: ink.withValues(alpha: 0.12), blurRadius: 36, offset: const Offset(0, 12))],
       ),
       card: GlassStyle(
-        fill: white.withValues(alpha: 0.62),
-        fallbackFill: white.withValues(alpha: 0.72),
+        fill: glassTint(0.035).withValues(alpha: 0.54),
+        fallbackFill: glassTint(0.04).withValues(alpha: 0.76),
         hairline: ink.withValues(alpha: 0.06),
-        rim: white.withValues(alpha: 0.70),
+        rim: white.withValues(alpha: 0.88),
+        sheen: 0.7,
+        shadows: [BoxShadow(color: ink.withValues(alpha: 0.06), blurRadius: 18, offset: const Offset(0, 6))],
       ),
       pill: GlassStyle(
-        fill: white.withValues(alpha: 0.55),
-        fallbackFill: white.withValues(alpha: 0.66),
-        hairline: ink.withValues(alpha: 0.07),
-        rim: white.withValues(alpha: 0.75),
+        fill: glassTint(0.03).withValues(alpha: 0.48),
+        fallbackFill: glassTint(0.04).withValues(alpha: 0.64),
+        hairline: ink.withValues(alpha: 0.06),
+        rim: white.withValues(alpha: 0.82),
+        sheen: 0.6,
+        shadows: [BoxShadow(color: ink.withValues(alpha: 0.05), blurRadius: 10, offset: const Offset(0, 3))],
       ),
     );
   }
 
-  /// 深色:深海石板渐变 + 烟灰玻璃(石板与烟灰跟配色的中性色走)。
+  /// Liquid Glass 深色:深墨蓝背景上的烟色玻璃。边缘高光更亮、阴影更收,
+  /// 透色饱和度略低于浅色 —— 深色不是浅色的反相。
   factory DshSurfaces.dark(AppAccent accent, {bool blurEnabled = true, bool hasWallpaper = false}) {
     final n = NeutralTones.forAccent(accent);
     const white = Color(0xFFFFFFFF);
     const black = Color(0xFF000000);
-    // 雾蓝里是 OKLCH(0.30, 0.022, 266):比页面高一档的石板灰。
     final smoke = n.smoke;
+    final glow = accent.glowDark;
+    Color glassTint(double t) => Color.lerp(smoke, glow, t)!;
     return DshSurfaces(
       backdropTop: n.nightTop,
       backdropBottom: n.nightBottom,
-      glowPrimary: accent.glowDark.withValues(alpha: 0.28),
-      glowSecondary: accent.hazeDark.withValues(alpha: 0.24),
+      glowPrimary: glow.withValues(alpha: 0.34),
+      glowSecondary: accent.hazeDark.withValues(alpha: 0.28),
       userBubble: accent.bubbleDark,
       onUserBubble: n.paper,
-      scrim: black.withValues(alpha: 0.48),
+      scrim: black.withValues(alpha: 0.46),
       accent: accent,
       blurEnabled: blurEnabled,
       hasWallpaper: hasWallpaper,
       chrome: GlassStyle(
-        fill: smoke.withValues(alpha: 0.72),
+        fill: glassTint(0.10).withValues(alpha: 0.62),
         fallbackFill: smoke.withValues(alpha: 0.97),
-        hairline: white.withValues(alpha: 0.09),
-        rim: white.withValues(alpha: 0.12),
-        blurSigma: 18,
-        saturation: 1.2,
+        hairline: white.withValues(alpha: 0.12),
+        rim: white.withValues(alpha: 0.22),
+        blurSigma: 24,
+        saturation: 1.3,
+        sheen: 0.55,
         shadows: [
-          BoxShadow(color: black.withValues(alpha: 0.35), blurRadius: 24, offset: const Offset(0, 8)),
-          BoxShadow(color: black.withValues(alpha: 0.25), blurRadius: 3, offset: const Offset(0, 1)),
+          BoxShadow(color: black.withValues(alpha: 0.42), blurRadius: 28, offset: const Offset(0, 10)),
+          BoxShadow(color: black.withValues(alpha: 0.28), blurRadius: 4, offset: const Offset(0, 1)),
         ],
       ),
       sheet: GlassStyle(
-        fill: n.sheetDark.withValues(alpha: 0.86),
+        fill: glassTint(0.08).withValues(alpha: 0.84),
         fallbackFill: n.sheetDark,
-        hairline: white.withValues(alpha: 0.08),
-        rim: white.withValues(alpha: 0.10),
-        blurSigma: 24,
-        saturation: 1.2,
-        shadows: [BoxShadow(color: black.withValues(alpha: 0.40), blurRadius: 32, offset: const Offset(0, 8))],
+        hairline: white.withValues(alpha: 0.11),
+        rim: white.withValues(alpha: 0.18),
+        blurSigma: 32,
+        saturation: 1.35,
+        sheen: 0.45,
+        shadows: [BoxShadow(color: black.withValues(alpha: 0.50), blurRadius: 36, offset: const Offset(0, 12))],
       ),
       card: GlassStyle(
-        fill: white.withValues(alpha: 0.05),
-        fallbackFill: white.withValues(alpha: 0.06),
-        hairline: white.withValues(alpha: 0.07),
-        rim: white.withValues(alpha: 0.06),
+        fill: white.withValues(alpha: 0.07),
+        fallbackFill: white.withValues(alpha: 0.08),
+        hairline: white.withValues(alpha: 0.10),
+        rim: white.withValues(alpha: 0.14),
+        sheen: 0.4,
+        shadows: [BoxShadow(color: black.withValues(alpha: 0.30), blurRadius: 22, offset: const Offset(0, 8))],
       ),
       pill: GlassStyle(
-        fill: white.withValues(alpha: 0.06),
-        fallbackFill: white.withValues(alpha: 0.07),
-        hairline: white.withValues(alpha: 0.08),
-        rim: white.withValues(alpha: 0.08),
+        fill: white.withValues(alpha: 0.075),
+        fallbackFill: white.withValues(alpha: 0.085),
+        hairline: white.withValues(alpha: 0.11),
+        rim: white.withValues(alpha: 0.14),
+        sheen: 0.35,
+        shadows: [BoxShadow(color: black.withValues(alpha: 0.20), blurRadius: 10, offset: const Offset(0, 4))],
       ),
     );
   }

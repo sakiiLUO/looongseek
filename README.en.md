@@ -22,6 +22,7 @@ It is a customised build of [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (AGP
 - **Its own visual identity** — four icon palettes (Mist / Night / Frost / Ink), an Android 13 themed icon and notification glyph (a four-point sparkle and a dot), the `looong` desktop pet, a star sticker, activity indicators and a wordmark
 - **A birthday letter and a video** — shown on first launch; the letter can be re-read, the video only plays once
 - **An evolving persona** — a speaking style distilled from real chat logs, always present in the system prompt, switchable in Settings and updatable through conversation
+- **Liquid Glass material system** — translucent glass, backdrop blur, specular bloom, diagonal sheen, inner rim and colour caustics; light and dark recipes with full fallbacks ([spec](docs/liquid-glass.md), Chinese)
 - **All upstream capabilities** — multi-provider chat, plugins and workshop, SSH / remote, Skydive background screen and phone control, six UI languages
 
 > **Attribution**: looongseek is adapted from [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (AGPL-3.0) and is not affiliated with its author or upstream project.
@@ -52,10 +53,10 @@ It is a customised build of [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (AGP
 
 |  |  |
 |---|---|
-| Latest version | [v2.3.7](https://github.com/sakiiLUO/looongseek/releases/latest) |
-| APK | [looongseek-2.3.7-arm64.apk](https://github.com/sakiiLUO/looongseek/releases/download/v2.3.7/looongseek-2.3.7-arm64.apk) (~294 MB) |
+| Latest version | [v3.0.0](https://github.com/sakiiLUO/looongseek/releases/latest) |
+| APK | [looongseek-3.0.0-arm64.apk](https://github.com/sakiiLUO/looongseek/releases/download/v3.0.0/looongseek-3.0.0-arm64.apk) (~294 MB) |
 | Requirements | Android 8.0 (API 26)+, arm64-v8a |
-| SHA-256 | `9016b1abf03999046ab92004d1b0b996a6a60490054f073351f48cf4bb355323` |
+| SHA-256 | `afbd8584781c8c7fa64b950339295eadc114f02b5dc0a38667549636862476f2` |
 | Signing certificate | `CN=looongseek` · SHA-256 `C2:AA:17:26:27:E7:BD:7A:05:87:CE:5C:EA:F3:8F:F3:BC:D8:4B:6A:8A:00:A6:80:CC:CF:55:5D:F1:84:E7:29` |
 | Checksums | `SHA256SUMS` and `update.json` in the same release |
 
@@ -64,7 +65,7 @@ It is a customised build of [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (AGP
 3. Start chatting.
 
 > Overwrite-installing requires an APK signed with the **same key**; a different key means uninstalling (and losing app data).
-> **In-app updates**: since 2.3.7 the updater reads `update.json` from this repository's Releases and can install new versions directly. Earlier builds should install 2.3.7 manually once.
+> **In-app updates**: since 3.0.0 the updater reads `update.json` from this repository's Releases and can install new versions directly. Earlier builds should install 3.0.0 manually once.
 
 ## Build from source
 
@@ -98,7 +99,7 @@ flutter analyze
 flutter test
 
 cd ..
-./tooling/build-apk.sh --no-companion --build-name 2.3.7
+./tooling/build-apk.sh --no-companion --build-name 3.0.0
 # output: app/build/app/outputs/flutter-apk/app-arm64-release.apk
 ```
 

@@ -26,7 +26,7 @@ final _palettes = <AppAccent>[
 ];
 
 void main() {
-  test('mist is the original Mist Glass, untouched', () {
+  test('mist is the Liquid Glass base (3.0): hue and backdrop untouched, glow tuned', () {
     final light = buildLightTheme();
     final dark = buildDarkTheme();
     expect(light.colorScheme.primary, const Color(0xFF4B67B4));
@@ -37,7 +37,7 @@ void main() {
     expect(identical(dark.extension<DshColors>(), DshColors.dark), isTrue);
     final s = light.extension<DshSurfaces>()!;
     expect(s.backdropTop, DshPalette.mistTop);
-    expect(s.glowSecondary, const Color(0xFFD5CBEB).withValues(alpha: 0.38));
+    expect(s.glowSecondary, const Color(0xFFD5CBEB).withValues(alpha: 0.44));
     expect(s.accent, AppAccent.mist);
     expect(identical(NeutralTones.forAccent(AppAccent.mist), NeutralTones.defaults), isTrue);
     expect(dshHighlightTheme(Brightness.light)['root']!.color, const Color(0xFF1E232E));

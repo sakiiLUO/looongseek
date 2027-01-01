@@ -187,6 +187,23 @@ class GlassSurface extends StatelessWidget {
       );
     }
 
+    if (finish.style.sheen > 0) {
+      // Liquid Glass 的光学层:镜面高光 + 斜向流光 + 内侧反光 + 右下色散。
+      // 画在填充之上、内容之下,用形状路径自裁,不额外开图层。
+      final surfaces = DshSurfaces.of(context);
+      final dark = Theme.of(context).brightness == Brightness.dark;
+      content = CustomPaint(
+        painter: GlassSheenPainter(
+          shape: shape,
+          direction: finish.direction,
+          highlight: const Color(0xFFFFFFFF),
+          tint: dark ? surfaces.accent.glowDark : surfaces.accent.glow,
+          strength: finish.style.sheen,
+        ),
+        child: content,
+      );
+    }
+
     content = CustomPaint(
       foregroundPainter: finish.edge,
       child: DecoratedBox(
@@ -597,4 +614,106 @@ class GlassOverNativeView extends StatelessWidget {
       child: child,
     );
   }
+}
+
+
+/// Liquid Glass 的光学层:左上镜面高光、斜向流光带、内侧边缘反光与右下色散微光。
+///
+/// 画在玻璃的填充之上、内容之下,并用形状路径裁剪;不创建 `saveLayer`,每帧只有
+/// 四次渐变填充。强度来自 [GlassStyle.sheen](0 关闭);浅色更强、深色更克制。
+/// 主色只用于右下色散与底边反光,让玻璃带一点环境色,而不是纯白膜。
+class GlassSheenPainter extends CustomPainter {
+  const GlassSheenPainter({
+    required this.shape,
+    required this.direction,
+    required this.highlight,
+    required this.tint,
+    required this.strength,
+  });
+
+  final ShapeBorder shape;
+  final TextDirection? direction;
+  final Color highlight;
+  final Color tint;
+
+  /// 0..1;浅色主题约 0.6–0.9,深色 0.35–0.55。
+  final double strength;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty || strength <= 0) return;
+    final rect = Offset.zero & size;
+    final path = _cachedOuterPath(shape, rect, direction);
+    final r = rect.shortestSide;
+    final longest = rect.longestSide;
+    canvas.save();
+    canvas.clipPath(path);
+
+    // 1. 左上镜面高光:光从上方落在玻璃弯面上。
+    final spec = Paint()
+      ..shader = ui.Gradient.radial(
+        Offset(rect.width * 0.16, rect.top - longest * 0.10),
+        longest * 0.78,
+        [
+          highlight.withValues(alpha: 0.42 * strength),
+          highlight.withValues(alpha: 0.13 * strength),
+          highlight.withValues(alpha: 0),
+        ],
+        const [0.0, 0.42, 1.0],
+      );
+    canvas.drawRect(rect, spec);
+
+    // 2. 斜向流光带:左上到右下的薄薄一道光,读作"液面"。
+    final sweep = Paint()
+      ..shader = ui.Gradient.linear(
+        rect.topLeft,
+        rect.bottomRight,
+        [
+          highlight.withValues(alpha: 0),
+          highlight.withValues(alpha: 0.10 * strength),
+          highlight.withValues(alpha: 0),
+          tint.withValues(alpha: 0.07 * strength),
+          highlight.withValues(alpha: 0.04 * strength),
+          highlight.withValues(alpha: 0),
+        ],
+        const [0.0, 0.26, 0.44, 0.72, 0.9, 1.0],
+      );
+    canvas.drawRect(rect, sweep);
+
+    // 3. 内侧边缘反光:一圈从亮到带色的细边,给玻璃一点厚度。
+    final inner = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6
+      ..shader = ui.Gradient.linear(
+        rect.topCenter,
+        rect.bottomCenter,
+        [
+          highlight.withValues(alpha: 0.55 * strength),
+          tint.withValues(alpha: 0.22 * strength),
+        ],
+      );
+    canvas.drawPath(path, inner);
+
+    // 4. 右下角色散微光:环境色从底角渗上来。
+    final caustic = Paint()
+      ..shader = ui.Gradient.radial(
+        Offset(rect.right - r * 0.05, rect.bottom + r * 0.15),
+        longest * 0.62,
+        [
+          tint.withValues(alpha: 0.16 * strength),
+          tint.withValues(alpha: 0),
+        ],
+      );
+    canvas.drawRect(rect, caustic);
+
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(GlassSheenPainter old) =>
+      old.shape != shape ||
+      old.direction != direction ||
+      old.highlight != highlight ||
+      old.tint != tint ||
+      old.strength != strength;
 }

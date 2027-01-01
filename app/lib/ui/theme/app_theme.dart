@@ -161,6 +161,7 @@ ThemeData _build(
   final rSm = themePack == null ? AppShape.sm : themeStyle.scaleRadius(AppShape.sm);
   final rMd = themePack == null ? AppShape.md : themeStyle.scaleRadius(AppShape.md);
   final rXl = themePack == null ? AppShape.xl : themeStyle.scaleRadius(AppShape.xl);
+  final rLg = themePack == null ? AppShape.lg : themeStyle.scaleRadius(AppShape.lg);
   final radiusMd = themePack == null ? AppShape.radiusMd : BorderRadius.all(Radius.circular(rMd));
   final borderW = themePack == null ? 0.5 : themeStyle.borderWidth;
   final cardBorder = themePack == null ? AppShape.card : SquircleBorder(borderRadius: radiusMd);
@@ -170,7 +171,6 @@ ThemeData _build(
   // 输入框 / Chip 的填充:与卡片玻璃同值,保证"表单是长在页面上的"。
   final fieldFill = surfaces.card.fallbackFill;
   // 弹出层(对话框、菜单)用不透明面:它们压在遮罩上,不需要也不应该透。
-  final popupFill = isDark ? scheme.surfaceContainerHigh : scheme.surfaceContainerLowest;
 
   return ThemeData(
     useMaterial3: true,
@@ -371,11 +371,15 @@ ThemeData _build(
       collapsedIconColor: scheme.onSurfaceVariant,
     ),
 
+    // Liquid Glass 对话框:Glass Strong —— 半透明弹层、抬起的双层阴影、发丝描边。
+    // 遮罩先把页面压暗,玻璃再盖上去;模糊关闭 / 高对比度时自动回到近乎不透明的
+    // fallbackFill,文字对比度不受影响(见 DshSurfaces).
     dialogTheme: DialogThemeData(
       // Material's 560 cap: a confirm keeps its shape on a tablet.
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 560),
-      elevation: 0,
-      backgroundColor: popupFill,
+      elevation: isDark ? 14 : 10,
+      shadowColor: (isDark ? Colors.black : const Color(0xFF1B2638)).withValues(alpha: isDark ? 0.55 : 0.20),
+      backgroundColor: Color.lerp(surfaces.sheet.fill, surfaces.sheet.fallbackFill, 0.45)!,
       surfaceTintColor: Colors.transparent,
       barrierColor: surfaces.scrim,
       shape: AppShape.outlined(hairline, radius: rXl, width: borderW),
@@ -386,8 +390,8 @@ ThemeData _build(
     // 默认弹层是不透明的;要玻璃弹层用 common/app_sheet.dart 的
     // `showAppSheet(glass: true)`(背景透明 + GlassSurface)。
     bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: surfaces.sheet.fallbackFill,
-      modalBackgroundColor: surfaces.sheet.fallbackFill,
+      backgroundColor: Color.lerp(surfaces.sheet.fill, surfaces.sheet.fallbackFill, 0.35)!,
+      modalBackgroundColor: Color.lerp(surfaces.sheet.fill, surfaces.sheet.fallbackFill, 0.35)!,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       modalElevation: 0,
@@ -424,21 +428,21 @@ ThemeData _build(
     ),
 
     popupMenuTheme: PopupMenuThemeData(
-      color: popupFill,
+      color: Color.lerp(surfaces.sheet.fill, surfaces.sheet.fallbackFill, 0.5)!,
       surfaceTintColor: Colors.transparent,
-      elevation: 2,
-      shadowColor: scheme.shadow.withValues(alpha: 0.5),
-      shape: AppShape.outlined(hairline, radius: rMd, width: borderW),
+      elevation: 8,
+      shadowColor: scheme.shadow.withValues(alpha: isDark ? 0.5 : 0.22),
+      shape: AppShape.outlined(hairline, radius: rLg, width: borderW),
       textStyle: textTheme.bodyMedium,
     ),
 
     menuTheme: MenuThemeData(
       style: MenuStyle(
-        backgroundColor: WidgetStatePropertyAll(popupFill),
+        backgroundColor: WidgetStatePropertyAll(Color.lerp(surfaces.sheet.fill, surfaces.sheet.fallbackFill, 0.5)!),
         surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
-        elevation: const WidgetStatePropertyAll(2),
-        shadowColor: WidgetStatePropertyAll(scheme.shadow.withValues(alpha: 0.5)),
-        shape: WidgetStatePropertyAll(AppShape.outlined(hairline, radius: rMd, width: borderW)),
+        elevation: const WidgetStatePropertyAll(8),
+        shadowColor: WidgetStatePropertyAll(scheme.shadow.withValues(alpha: 0.22)),
+        shape: WidgetStatePropertyAll(AppShape.outlined(hairline, radius: rLg, width: borderW)),
       ),
     ),
 
