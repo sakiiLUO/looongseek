@@ -6,7 +6,6 @@
 // Uses the real theme (buildLightTheme / buildDarkTheme), the real GlassSurface
 // widget (BackdropFilter, sheen layer, fallback) and the app's AppBackdrop.
 
-import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -104,7 +103,7 @@ Widget _showcase(Brightness brightness) {
                     Text('Liquid Glass', style: TextStyle(fontSize: 34, fontWeight: FontWeight.w700, height: 1.1, color: onSurface)),
                     const SizedBox(height: 4),
                     Text(
-                      '3.0 材质系统 · ${brightness == Brightness.dark ? '深色' : '浅色'}',
+                      '3.1 材质系统 · ${brightness == Brightness.dark ? '深色' : '浅色'}',
                       style: TextStyle(fontSize: 13, color: onSurface.withValues(alpha: 0.7)),
                     ),
                     _sectionLabel('材质分级 · TIERS'),
@@ -173,7 +172,7 @@ Widget _showcase(Brightness brightness) {
                     const SizedBox(height: 14),
                     Center(
                       child: Text(
-                        'Liquid Glass 3.0 · ${brightness == Brightness.dark ? 'Dark' : 'Light'} · 390 × 844',
+                        'Liquid Glass 3.1 · ${brightness == Brightness.dark ? 'Dark' : 'Light'} · 390 × 844',
                         style: TextStyle(fontSize: 10.5, color: onSurface.withValues(alpha: 0.45)),
                       ),
                     ),

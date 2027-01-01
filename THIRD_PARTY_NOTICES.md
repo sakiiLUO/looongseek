@@ -1147,3 +1147,12 @@ the SDK or promise to clear or stop sending previously accumulated SDK statistic
 The dsh-go anonymous usage statistics switch does not control this SDK.
 The Apache 2.0 license for documentation sample code is not the license for
 this SDK binary. This notice does not replace Google's SDK terms.
+
+
+## Liquid Glass refraction algorithm
+
+The edge-refraction shader in `app/shaders/fx/liquid_glass.frag` and the parameter
+choices in `app/lib/ui/theme/liquid_glass_lens.dart` are adapted from
+[Kyant0/AndroidLiquidGlass (Backdrop)](https://github.com/Kyant0/AndroidLiquidGlass),
+Copyright 2025 Kyant, licensed under the Apache License, Version 2.0
+(http://www.apache.org/licenses/LICENSE-2.0). Reimplemented for Flutter runtime-effect GLSL.

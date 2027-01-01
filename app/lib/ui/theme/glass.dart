@@ -11,6 +11,7 @@ import '../common/ui_trace.dart';
 import 'motion.dart';
 import 'shapes.dart';
 import 'surfaces.dart';
+import 'liquid_glass_lens.dart';
 import 'theme_style.dart';
 
 /// Shared by the normal surface and cropped glass that samples its backdrop separately.
@@ -150,12 +151,31 @@ class GlassSurface extends StatelessWidget {
         ? Color.lerp(s.fallbackFill, s.fill, settled ?? 1)!
         : (reduce || s.blurs ? s.fallbackFill : s.fill);
     final textDirection = Directionality.maybeOf(context);
+    final shape = _shapeFor(themeStyle, textDirection);
+    // Liquid Glass 的边缘折射:只有带光学层的玻璃才弯折背景。
+    double? lensRadiusPx;
+    final dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 1.0;
+    if (useBlur && s.sheen > 0) {
+      double? radius;
+      if (circle) {
+        radius = 10000; // 圆形:shader 里夹到半短边
+      } else if (_isStadium) {
+        radius = 10000; // 胶囊同理
+      } else if (shape is RoundedSuperellipseBorder) {
+        radius = shape.borderRadius.resolve(textDirection).topLeft.x;
+      } else if (shape is RoundedRectangleBorder) {
+        radius = shape.borderRadius.resolve(textDirection).topLeft.x;
+      }
+      if (radius != null) lensRadiusPx = radius * dpr;
+    }
     return (
-      shape: _shapeFor(themeStyle, textDirection),
+      shape: shape,
       style: s,
       direction: textDirection,
       fill: fill,
-      filter: useBlur ? _filterFor(s.blurs ? s.blurSigma : 14, s.saturation) : null,
+      filter: useBlur
+          ? _filterFor(s.blurs ? s.blurSigma : 14, s.saturation, lensRadiusPx: lensRadiusPx, dpr: dpr)
+          : null,
     );
   }
 
@@ -199,6 +219,7 @@ class GlassSurface extends StatelessWidget {
           highlight: const Color(0xFFFFFFFF),
           tint: dark ? surfaces.accent.glowDark : surfaces.accent.glow,
           strength: finish.style.sheen,
+          additive: dark,
         ),
         child: content,
       );
@@ -246,16 +267,22 @@ class GlassSurface extends StatelessWidget {
 
   static bool get _useDesktopSkiaFilter => isDesktop && !ui.ImageFilter.isShaderFilterSupported;
 
-  static final _filters = <(double, double, bool), ImageFilterConfig>{};
+  static final _filters = <(double, double, bool, int), ImageFilterConfig>{};
 
-  static ImageFilterConfig _filterFor(double sigma, double saturation) {
+  static ImageFilterConfig _filterFor(
+    double sigma,
+    double saturation, {
+    double? lensRadiusPx,
+    double dpr = 1.0,
+  }) {
     final desktopSkia = _useDesktopSkiaFilter;
     final effectiveSigma = desktopSkia ? math.min(sigma, desktopSkiaMaxBlurSigma) : sigma;
     final effectiveSaturation = desktopSkia ? 1.0 : saturation;
-    final key = (effectiveSigma, effectiveSaturation, desktopSkia);
+    final lensKey = lensRadiusPx == null ? 0 : lensRadiusPx.round();
+    final key = (effectiveSigma, effectiveSaturation, desktopSkia, lensKey);
     final cached = _filters[key];
     if (cached != null) return cached;
-    if (_filters.length >= 32) _filters.clear();
+    if (_filters.length >= 48) _filters.clear();
     // On desktop Skia, bounded per-pill blurs prevent BackdropGroup pass sharing
     // and the saturation ColorFilter adds a second offscreen FBO pass per surface.
     final blur = desktopSkia
@@ -263,13 +290,20 @@ class GlassSurface extends StatelessWidget {
             ui.ImageFilter.blur(sigmaX: effectiveSigma, sigmaY: effectiveSigma, tileMode: ui.TileMode.clamp),
           )
         : ImageFilterConfig.blur(sigmaX: effectiveSigma, sigmaY: effectiveSigma, bounded: true);
-    final config = effectiveSaturation == 1
+    final base = effectiveSaturation == 1
         ? blur
         : ImageFilterConfig.compose(
             outer: ImageFilterConfig(ColorFilter.matrix(_saturate(effectiveSaturation))),
             inner: blur,
           );
-    return _filters[key] = config;
+    // 边缘折射放在最外层:blur → vibrancy → 镜头弯折。
+    if (lensRadiusPx != null && lensRadiusPx > 0) {
+      final lensed = LiquidGlassLens.wrap(inner: base, radiusPx: lensRadiusPx, dpr: dpr);
+      // 着色器还没就绪时先用普通模糊,但不缓存 —— 就绪后的下一次构建就能带上镜头。
+      if (lensed != null) return _filters[key] = lensed;
+      return base;
+    }
+    return _filters[key] = base;
   }
 
   /// 保亮度的饱和度矩阵(Rec. 709 权重)。
@@ -629,6 +663,7 @@ class GlassSheenPainter extends CustomPainter {
     required this.highlight,
     required this.tint,
     required this.strength,
+    this.additive = true,
   });
 
   final ShapeBorder shape;
@@ -636,8 +671,12 @@ class GlassSheenPainter extends CustomPainter {
   final Color highlight;
   final Color tint;
 
-  /// 0..1;浅色主题约 0.6–0.9,深色 0.35–0.55。
+  /// 0..1;浅色主题 0.7–1.0,深色 0.5–0.75。
   final double strength;
+
+  /// 加色叠光(深色:白边会发光)。浅色用普通 src-over 并压低增益,免得把玻璃
+  /// 洗成纯白 —— 浅色的高光应该是"更亮的雾",不是白块。
+  final bool additive;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -646,61 +685,86 @@ class GlassSheenPainter extends CustomPainter {
     final path = _cachedOuterPath(shape, rect, direction);
     final r = rect.shortestSide;
     final longest = rect.longestSide;
+    final s = additive ? strength : strength * 0.62;
+    final blend = additive ? BlendMode.plus : BlendMode.srcOver;
     canvas.save();
     canvas.clipPath(path);
 
-    // 1. 左上镜面高光:光从上方落在玻璃弯面上。
+    // 1. 左上镜面高光:光从上方落在玻璃弯面上。加色叠白,亮部更"亮"。
     final spec = Paint()
+      ..blendMode = blend
       ..shader = ui.Gradient.radial(
-        Offset(rect.width * 0.16, rect.top - longest * 0.10),
-        longest * 0.78,
+        Offset(rect.width * 0.18, rect.top - longest * 0.06),
+        longest * 0.86,
         [
-          highlight.withValues(alpha: 0.42 * strength),
-          highlight.withValues(alpha: 0.13 * strength),
+          highlight.withValues(alpha: 0.62 * s),
+          highlight.withValues(alpha: 0.20 * s),
           highlight.withValues(alpha: 0),
         ],
         const [0.0, 0.42, 1.0],
       );
     canvas.drawRect(rect, spec);
 
-    // 2. 斜向流光带:左上到右下的薄薄一道光,读作"液面"。
+    // 2. 斜向流光带:左上到右下的薄薄一道光,读作"液面"。加色叠白。
     final sweep = Paint()
+      ..blendMode = blend
       ..shader = ui.Gradient.linear(
         rect.topLeft,
         rect.bottomRight,
         [
           highlight.withValues(alpha: 0),
-          highlight.withValues(alpha: 0.10 * strength),
+          highlight.withValues(alpha: 0.16 * s),
           highlight.withValues(alpha: 0),
-          tint.withValues(alpha: 0.07 * strength),
-          highlight.withValues(alpha: 0.04 * strength),
+          tint.withValues(alpha: 0.08 * s),
+          highlight.withValues(alpha: 0.07 * s),
           highlight.withValues(alpha: 0),
         ],
-        const [0.0, 0.26, 0.44, 0.72, 0.9, 1.0],
+        const [0.0, 0.24, 0.42, 0.72, 0.9, 1.0],
       );
     canvas.drawRect(rect, sweep);
 
-    // 3. 内侧边缘反光:一圈从亮到带色的细边,给玻璃一点厚度。
-    final inner = Paint()
+    // 3. 厚玻璃的边:一条向内渐隐的亮带(宽 14px,被形状裁掉外侧一半),
+    //    上亮下带色 —— 像玻璃切面的折射光,不只是 1px 线条。
+    final edgeBand = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.6
+      ..strokeWidth = math.max(14.0, r * 0.14)
+      ..blendMode = blend
       ..shader = ui.Gradient.linear(
         rect.topCenter,
         rect.bottomCenter,
         [
-          highlight.withValues(alpha: 0.55 * strength),
-          tint.withValues(alpha: 0.22 * strength),
+          highlight.withValues(alpha: 0.30 * s),
+          highlight.withValues(alpha: 0.06 * s),
+          tint.withValues(alpha: 0.14 * s),
         ],
+        const [0.0, 0.5, 1.0],
+      );
+    canvas.drawPath(path, edgeBand);
+
+    // 4. 内侧边缘反光:一圈从亮到带色的细边,给玻璃一点厚度。
+    final inner = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8
+      ..shader = ui.Gradient.linear(
+        rect.topCenter,
+        rect.bottomCenter,
+        [
+          highlight.withValues(alpha: 0.90 * s),
+          highlight.withValues(alpha: 0.28 * s),
+          tint.withValues(alpha: 0.34 * s),
+        ],
+        const [0.0, 0.5, 1.0],
       );
     canvas.drawPath(path, inner);
 
-    // 4. 右下角色散微光:环境色从底角渗上来。
+    // 5. 右下角色散微光:环境色从底角渗上来。
     final caustic = Paint()
+      ..blendMode = blend
       ..shader = ui.Gradient.radial(
         Offset(rect.right - r * 0.05, rect.bottom + r * 0.15),
-        longest * 0.62,
+        longest * 0.66,
         [
-          tint.withValues(alpha: 0.16 * strength),
+          tint.withValues(alpha: 0.26 * s),
           tint.withValues(alpha: 0),
         ],
       );
@@ -715,5 +779,6 @@ class GlassSheenPainter extends CustomPainter {
       old.direction != direction ||
       old.highlight != highlight ||
       old.tint != tint ||
-      old.strength != strength;
+      old.strength != strength ||
+      old.additive != additive;
 }

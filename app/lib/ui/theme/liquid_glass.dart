@@ -16,32 +16,32 @@ library;
 abstract final class LiquidGlassTokens {
   // ── Glass Light / Medium / Strong ─────────────────────────────────────
   /// 轻度:工具栏、次级控件(chrome 之外的细件)
-  static const double blurLight = 12;
-  static const double saturationLight = 1.35;
-  static const double sheenLight = 0.55;
+  static const double blurLight = 14;
+  static const double saturationLight = 1.45;
+  static const double sheenLight = 0.7;
 
   /// 中度:卡片、胶囊、浮层
-  static const double blurMedium = 24;
-  static const double saturationMedium = 1.5;
-  static const double sheenMedium = 0.7;
+  static const double blurMedium = 28;
+  static const double saturationMedium = 1.6;
+  static const double sheenMedium = 0.8;
 
   /// 强:弹层、菜单、重点面板
-  static const double blurStrong = 32;
-  static const double saturationStrong = 1.55;
-  static const double sheenStrong = 0.75;
+  static const double blurStrong = 36;
+  static const double saturationStrong = 1.65;
+  static const double sheenStrong = 0.85;
 
   // ── 光学层 ────────────────────────────────────────────────────────────
   /// 左上镜面高光的峰值不透明度(乘以 sheen 强度)
-  static const double specularPeak = 0.42;
+  static const double specularPeak = 0.62;
 
   /// 斜向流光带的峰值
-  static const double sweepPeak = 0.10;
+  static const double sweepPeak = 0.16;
 
   /// 内侧边缘反光
-  static const double innerRimPeak = 0.55;
+  static const double innerRimPeak = 0.90;
 
   /// 右下角色散微光
-  static const double causticPeak = 0.16;
+  static const double causticPeak = 0.26;
 
   /// 玻璃厚度感描边宽度(逻辑像素)
   static const double innerRimWidth = 1.6;

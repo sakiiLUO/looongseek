@@ -16,6 +16,7 @@ import '../../wallpaper/wallpaper_frames.dart';
 import '../../wallpaper/wallpaper_render.dart' show WallpaperBake;
 import '../common/progressive_blur.dart';
 import 'backdrop_frame.dart';
+import 'liquid_glass_lens.dart';
 import 'motion.dart';
 import 'surfaces.dart';
 import 'theme_style.dart';
@@ -65,6 +66,7 @@ class _AppBackdropState extends State<AppBackdrop> {
   void initState() {
     super.initState();
     ProgressiveBlur.warmUp();
+    LiquidGlassLens.warmUp();
   }
 
   @override

@@ -48,7 +48,7 @@ It is a customised build of [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (AGP
   &nbsp;
   <img src="docs/assets/liquid-glass/dark.png" width="260" alt="Liquid Glass dark" />
   <br/>
-  <sub>Liquid Glass 3.0 — light / dark materials: Glass Light · Medium · Strong (<a href="docs/liquid-glass.md">spec</a>, Chinese)</sub>
+  <sub>Liquid Glass 3.1 — light / dark materials: Glass Light · Medium · Strong (<a href="docs/liquid-glass.md">spec</a>, Chinese)</sub>
 </p>
 
 <p align="center">
@@ -67,10 +67,10 @@ It is a customised build of [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (AGP
 
 |  |  |
 |---|---|
-| Latest version | [v3.0.0](https://github.com/sakiiLUO/looongseek/releases/latest) |
-| APK | [looongseek-3.0.0-arm64.apk](https://github.com/sakiiLUO/looongseek/releases/download/v3.0.0/looongseek-3.0.0-arm64.apk) (~294 MB) |
+| Latest version | [v3.1.0](https://github.com/sakiiLUO/looongseek/releases/latest) |
+| APK | [looongseek-3.1.0-arm64.apk](https://github.com/sakiiLUO/looongseek/releases/download/v3.1.0/looongseek-3.1.0-arm64.apk) (~294 MB) |
 | Requirements | Android 8.0 (API 26)+, arm64-v8a |
-| SHA-256 | `afbd8584781c8c7fa64b950339295eadc114f02b5dc0a38667549636862476f2` |
+| SHA-256 | `2f1297348a110ae9896d1e8d648e442882559d1d24900cd1d62a36fa5079e48e` |
 | Signing certificate | `CN=looongseek` · SHA-256 `C2:AA:17:26:27:E7:BD:7A:05:87:CE:5C:EA:F3:8F:F3:BC:D8:4B:6A:8A:00:A6:80:CC:CF:55:5D:F1:84:E7:29` |
 | Checksums | `SHA256SUMS` and `update.json` in the same release |
 
@@ -79,7 +79,7 @@ It is a customised build of [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (AGP
 3. Start chatting.
 
 > Overwrite-installing requires an APK signed with the **same key**; a different key means uninstalling (and losing app data).
-> **In-app updates**: since 3.0.0 the updater reads `update.json` from this repository's Releases and can install new versions directly. Earlier builds should install 3.0.0 manually once.
+> **In-app updates**: since 2.3.4 the updater reads `update.json` from this repository's Releases and can install new versions directly. Earlier builds should install 3.0.0 manually once.
 
 ## Build from source
 
@@ -113,7 +113,7 @@ flutter analyze
 flutter test
 
 cd ..
-./tooling/build-apk.sh --no-companion --build-name 3.0.0
+./tooling/build-apk.sh --no-companion --build-name 3.1.0
 # output: app/build/app/outputs/flutter-apk/app-arm64-release.apk
 ```
 

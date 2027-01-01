@@ -42,6 +42,8 @@ Future<void> _startApp([List<String> args = const []]) async {
     LaunchController.begin(),
     LocalPaths.load(),
     AgentBackendChoiceController.preload(defaultHost: isDesktop ? HostRef.thisComputer : HostRef.local),
+    // Liquid Glass 的边缘折射 shader:首帧前拿到,玻璃一出现就带镜头(失败静默)。
+    LiquidGlassLens.preload(),
   ]);
   // MIT / OFL notices must ship with the APK, not just the sources.
   // 声音与触感: the stored choices and the launch sound first; the remaining 16 WAVs

@@ -21,6 +21,14 @@ void main() {
     expect(surfaces.sheet.fallbackFill.a, greaterThan(0.9));
   });
 
+  test('the refraction lens degrades to plain glass when the backend has no shader filter', () {
+    // flutter test runs without Impeller: the lens must be a no-op, never an exception.
+    LiquidGlassLens.warmUp();
+    expect(LiquidGlassLens.supported, isFalse);
+    final inner = ImageFilterConfig.blur(sigmaX: 24, sigmaY: 24, bounded: true);
+    expect(LiquidGlassLens.wrap(inner: inner, radiusPx: 84, dpr: 3), isNull);
+  });
+
   testWidgets('a glass surface paints the sheen layer', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

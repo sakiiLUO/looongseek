@@ -101,3 +101,27 @@
 - `flutter analyze`：0 issue
 - `test/theme/liquid_glass_test.dart`：三层材质带 sheen；blur 关闭时 fallback 不透明；`GlassSurface` 真的挂上了 `GlassSheenPainter`
 - APK：`3.0.0`（同签名覆盖安装）
+
+
+## 3.1 改进:让玻璃更明显（2027-01-01）
+
+3.0 的玻璃偏保守（填充 0.54–0.80、高光弱），实机看上去接近磨砂卡。3.1 参照
+[Kyant0/AndroidLiquidGlass（Backdrop, Apache-2.0）](https://github.com/Kyant0/AndroidLiquidGlass) 重调:
+
+**更通透 + 更强模糊**
+- 填充透明度降到 0.38–0.60（chrome 0.40/0.45、sheet 0.60/0.62、card 0.44/0.075、pill 0.38/0.08；浅/深）
+- 模糊 sigma:chrome 28、sheet 36（3.0 是 24 / 30–32）；透色饱和度 1.65–1.7（浅）/ 1.45–1.5（深）
+- 环境光晕 0.56 / 0.48（浅）、0.40 / 0.32（深），玻璃后面的颜色更足，折射/透色才看得见
+
+**更强的光学层**（`GlassSheenPainter`）
+- 镜面高光峰值 0.42 → 0.62；斜向流光 0.10 → 0.16；内侧反光 0.55 → 0.90；色散微光 0.16 → 0.26
+- 新增 **厚玻璃边带**:14px 宽的内侧渐变描边（上亮下带色），像玻璃的切面，不再只是 1px 细线
+- **加色叠光只用于深色**（`BlendMode.plus`）；浅色用 src-over + 0.62 增益，避免把浅色玻璃洗成纯白
+
+**新:边缘折射镜头（`LiquidGlassLens` + `shaders/fx/liquid_glass.frag`）**
+- 用 `ui.ImageFilter.shader`（Impeller）包在 blur/vibrancy **外面**:靠近圆角边 24px 的玻璃按圆角矩形 SDF 梯度弯折背景采样，贴边位移最大 15px；圆角处再对 R/G/B 做 ±0.35 的色散 → 真·透镜边缘
+- 参数按 dpr 换算物理像素；`u_size`、`u_texture` 由引擎填；按（半径/带宽/位移/色散）缓存 filter 与 shader，几十个玻璃面通常只建一份
+- 仅 Impeller 生效（`ImageFilter.isShaderFilterSupported`）；flutter test / 旧渲染器 / 桌面 Skia 自动退回普通模糊，不会异常
+- 首帧前由 `AppBackdrop.initState` 调 `LiquidGlassLens.warmUp()` 预载；加载失败静默降级
+
+**兼容与降级不变**:关闭模糊/高对比度/减少动态仍然走 fallbackFill 与静态光学层；纯渐变，无离屏层。

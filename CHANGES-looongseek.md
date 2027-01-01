@@ -125,3 +125,13 @@
 - `ui/theme/app_theme.dart`:对话框(Glass Strong 半透明 + 抬升投影)、弹出菜单、菜单、底部弹层的材质令牌
 - `test/theme/liquid_glass_test.dart`(新):材质带 sheen、模糊关闭时 fallback 不透明、GlassSurface 挂上光学层
 - 覆盖范围:173 处 `GlassSurface`、239 处 `showAppSheet`、140 处 `AlertDialog` 自动沿用统一材质
+
+## 3.1.0 更明显的 Liquid Glass（2027-01-01）
+
+用户反馈"玻璃效果不明显"，参照 Kyant0/AndroidLiquidGlass（Backdrop）重调材质并加边缘折射:
+
+- `themes/surfaces.dart`:填充更通透（0.38–0.60）、模糊 28/36、饱和度 1.65–1.7、环境光更强
+- `ui/theme/glass.dart`:光学层峰值提高、新增 14px 厚玻璃边带；深色加色叠光、浅色 src-over
+- `ui/theme/liquid_glass_lens.dart` + `shaders/fx/liquid_glass.frag`（新）:圆角 SDF 边缘折射 + 色散，`ImageFilter.shader`（Impeller），不支持时自动降级
+- `ui/theme/liquid_glass.dart`:token 更新；`backdrop.dart`:warmUp；`pubspec.yaml`:注册 shader
+- 测试:更新 glow 断言、新增 lens 降级测试
