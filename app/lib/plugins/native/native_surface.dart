@@ -330,8 +330,8 @@ class NativeSurfaceController extends Notifier<NativeSurfaceState> {
       if ((view.live || key.live) && stream != null && _sub == null) _follow(stream, data: view.data);
     } on DshException catch (e) {
       if (!ref.mounted || read != _reads) return;
-      final code = e is DshRemoteException && e.code.startsWith('dsh-go/') && !e.code.startsWith('dsh-go/http-')
-          ? e.code.substring('dsh-go/'.length)
+      final code = e is DshRemoteException && e.code.startsWith('looongseek/') && !e.code.startsWith('looongseek/http-')
+          ? e.code.substring('looongseek/'.length)
           : null;
       if (code != null) _issue(code);
       _set(state.copyWith(loading: false, offline: code == null, failure: code));

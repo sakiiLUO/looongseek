@@ -170,7 +170,7 @@
   "chatSaveToDownloads": "Guardar en Descargas",
   "chatCopyPath": "Copiar ruta",
   "chatOpenInDefaultApp": "Abrir con la app predeterminada",
-  "chatDownloadsFolderHint": "Carpeta Descargas/DSH-Go",
+  "chatDownloadsFolderHint": "Carpeta Descargas/looongseek",
   "chatSavedToDownloadsPath": "Guardado en Descargas/{path}",
   "chatSavedToPath": "Guardado en {path}",
   "chatDeliveredFiles": "{count, plural, one{1 archivo entregado} other{{count} archivos entregados}}",

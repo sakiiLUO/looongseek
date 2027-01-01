@@ -60,7 +60,7 @@ sealed class SkydiveHandshakeException(val code: String, message: String) : Exce
 }
 
 object SkydiveHandshakeClient {
-    private val USER_AGENT = "DSH-Go/${BuildConfig.VERSION_NAME} (Android) SkydiveEvents/1"
+    private val USER_AGENT = "looongseek/${BuildConfig.VERSION_NAME} (Android) SkydiveEvents/1"
     private const val X_SKYDIVE_PREVIEW = "1"
     private const val MODEL_FAST = "sd-fast"
     private const val MODEL_ULTRAFAST = "sd-ultrafast"

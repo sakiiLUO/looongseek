@@ -4211,7 +4211,7 @@ class L10nEn extends L10n {
 
   @override
   String get androidShellAuthorizeHint =>
-      'Install and start Shizuku first, then tap here to authorize dsh-Go. Opening or refreshing this page won\'t prompt.';
+      'Install and start Shizuku first, then tap here to authorize looongseek. Opening or refreshing this page won\'t prompt.';
 
   @override
   String get androidShellStatus => 'Execution status';
@@ -7064,7 +7064,7 @@ class L10nEn extends L10n {
   String get chatOpenInDefaultApp => 'Open in default app';
 
   @override
-  String get chatDownloadsFolderHint => 'Downloads/DSH-Go folder';
+  String get chatDownloadsFolderHint => 'Downloads/looongseek folder';
 
   @override
   String chatSavedToDownloadsPath(String path) {
@@ -8830,7 +8830,7 @@ class L10nEn extends L10n {
 
   @override
   String get companionMemoryUnsupportedHint =>
-      'Unavailable over DSH Remote relay, or this host’s dsh-go bridge needs an update.';
+      'Unavailable over DSH Remote relay, or this host’s looongseek bridge needs an update.';
 
   @override
   String get companionMemoryLoadFailed => 'Couldn\'t load';
@@ -15057,7 +15057,7 @@ class L10nEn extends L10n {
   String get featuresExportSaveDownloads => 'Save to Downloads';
 
   @override
-  String get featuresExportDownloadsHint => 'Save in Downloads/DSH-Go';
+  String get featuresExportDownloadsHint => 'Save in Downloads/looongseek';
 
   @override
   String get featuresExportContents => 'All records and attachments from this chat and its subagents';
@@ -17218,7 +17218,7 @@ class L10nEn extends L10n {
   String get hubAbout => 'About looongseek';
 
   @override
-  String get hubAboutAuthor => 'Original author of looongseek';
+  String get hubAboutAuthor => 'Original author (dsh-Go)';
 
   @override
   String get hubAboutWebsite => 'Personal website';
@@ -18678,7 +18678,7 @@ class L10nEn extends L10n {
   String get marketInstallRefused => 'This engine can\'t install market plugins';
 
   @override
-  String get localEnvChooseUseTitle => 'How will you use dsh-Go?';
+  String get localEnvChooseUseTitle => 'How will you use looongseek?';
 
   @override
   String get localEnvTavernTitle => 'Chat with characters';
@@ -20449,7 +20449,7 @@ class L10nEn extends L10n {
   String get phoneDiagnosticsSave => 'Save to Downloads';
 
   @override
-  String get phoneDiagnosticsSaveHint => 'Save in Downloads/DSH-Go';
+  String get phoneDiagnosticsSaveHint => 'Save in Downloads/looongseek';
 
   @override
   String get phoneDiagnosticsNote =>
@@ -22172,7 +22172,7 @@ class L10nEn extends L10n {
   String get phoneSelfCheckSaving => 'Saving…';
 
   @override
-  String get phoneSelfCheckSaved => 'Report saved to Downloads/DSH-Go';
+  String get phoneSelfCheckSaved => 'Report saved to Downloads/looongseek';
 
   @override
   String get phoneSelfCheckSaveFailed => 'Could not save the report.';
@@ -32801,7 +32801,7 @@ class L10nEn extends L10n {
   String get stateProviderTokenCountInvalid => 'Enter a number, like 128K';
 
   @override
-  String get appSlogan => 'Anytime, anywhere. Just Go!';
+  String get appSlogan => 'When you feel like talking, it\'s right here.';
 
   @override
   String get statePasteEmpty => 'No text on the clipboard to paste';
@@ -37280,7 +37280,7 @@ class L10nEn extends L10n {
 
   @override
   String get updateExportApkMessage =>
-      'Copies the verified package to Downloads/DSH-Go so you can re-sign and install it (e.g., with MT Manager).\n\nNote: self-signed builds won\'t match our official signature, so future in-app updates will always fail with a signature mismatch and need manual re-signing.\n\nIf the system just blocks installs (e.g., Xiaomi), try Shizuku or on-device ADB under “Installation route” first—no re-signing needed.';
+      'Copies the verified package to Downloads/looongseek so you can re-sign and install it (e.g., with MT Manager).\n\nNote: self-signed builds won\'t match our official signature, so future in-app updates will always fail with a signature mismatch and need manual re-signing.\n\nIf the system just blocks installs (e.g., Xiaomi), try Shizuku or on-device ADB under “Installation route” first—no re-signing needed.';
 
   @override
   String updateExportApkDone(String path) {
@@ -37339,7 +37339,7 @@ class L10nEn extends L10n {
 
   @override
   String get usageStatsFooter =>
-      'Covers only dsh-go feature counts, token usage, and device/version info—no chats, cards, files, or accounts. Does not control Google ML Kit SDK.';
+      'Covers only looongseek feature counts, token usage, and device/version info—no chats, cards, files, or accounts. Does not control Google ML Kit SDK.';
 
   @override
   String get usageNoticeBody => 'No chats or personal info.\nTurn off anytime.';

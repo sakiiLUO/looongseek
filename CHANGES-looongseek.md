@@ -92,3 +92,17 @@
   桌宠动作不会出现；`test/pets` 里依赖新 pack 几何/动作的用例会失败）
 - 「只在伙伴小屋生效」在 2.3.3 里改为**提示层作用域**（人格仍写进 AGENTS.md，附「只在小屋闲聊使用」
   指令），因为上游把伴侣人格拆到了 7 处调用
+
+## 2.3.5 品牌清理（2027-01-01）
+
+把产品层面残留的上游名称与标识换成 looongseek，同时保留 AGPL 要求的署名。
+
+- `app/lib/l10n/parts/*.arb`（6 语）：`DSH Go` / `DSH-Go` / `dsh-Go` / `dsh-go` → `looongseek`（50 处）；标语换成 looongseek 自己的；`hubAboutAuthor` 改为「原作者（dsh-Go）」
+- `app/android/app/src/main/res/values*/`：37 个 XML 文件里的应用名、通知/无障碍/确认弹窗标题 → looongseek
+- `app/android/app/src/main/kotlin`：`APP_NAME`、下载目录 `SUBDIR`、相册 `ALBUM`、通知与提示文案（33 个文件）
+- `app/lib`：Dart 硬编码文案（诊断标题、桌面托盘名、相册/下载目录名、Skydive 文案等，154 个文件）
+- 分享页 `site/share/` 的 Viewer 文案与下载链接 → looongseek 仓库；重新生成 `replay_viewer.g.dart`
+- `app/assets/agents/dsh.png`（上游的鲸鱼 logo）→ 换成 looongseek 图标
+- 未改动的内部标识：`dshgo://` scheme、`/dsh-go/v1/...` 协议路径、preset id、Kotlin/Dart 包名、`$DSH_HOME` 等运行目录
+- 未改动的上游功能/服务名：DSH（引擎）、DSH Remote（上游远程服务）、插件市场等
+- 保留的署名：关于页「原作者（dsh-Go）」+ 作者链接、README、NOTICE-looongseek.md、LICENSE、CHANGES

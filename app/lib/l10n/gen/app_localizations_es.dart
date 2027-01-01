@@ -4268,7 +4268,7 @@ class L10nEs extends L10n {
 
   @override
   String get androidShellAuthorizeHint =>
-      'Instala e inicia Shizuku primero y luego toca aquí para autorizar dsh-Go. Abrir o actualizar esta página no mostrará avisos automáticos.';
+      'Instala e inicia Shizuku primero y luego toca aquí para autorizar looongseek. Abrir o actualizar esta página no mostrará avisos automáticos.';
 
   @override
   String get androidShellStatus => 'Estado de ejecución';
@@ -7140,7 +7140,7 @@ class L10nEs extends L10n {
   String get chatOpenInDefaultApp => 'Abrir con la app predeterminada';
 
   @override
-  String get chatDownloadsFolderHint => 'Carpeta Descargas/DSH-Go';
+  String get chatDownloadsFolderHint => 'Carpeta Descargas/looongseek';
 
   @override
   String chatSavedToDownloadsPath(String path) {
@@ -8941,7 +8941,7 @@ class L10nEs extends L10n {
 
   @override
   String get companionMemoryUnsupportedHint =>
-      'No está disponible con el relé de DSH Remote, o el puente dsh-go de este host necesita actualizarse.';
+      'No está disponible con el relé de DSH Remote, o el puente looongseek de este host necesita actualizarse.';
 
   @override
   String get companionMemoryLoadFailed => 'No se pudo cargar';
@@ -15227,7 +15227,7 @@ class L10nEs extends L10n {
   String get featuresExportSaveDownloads => 'Guardar en Descargas';
 
   @override
-  String get featuresExportDownloadsHint => 'Guardar en Descargas/DSH-Go';
+  String get featuresExportDownloadsHint => 'Guardar en Descargas/looongseek';
 
   @override
   String get featuresExportContents => 'Todos los registros y adjuntos de este chat y sus subagentes';
@@ -17424,7 +17424,7 @@ class L10nEs extends L10n {
   String get hubAbout => 'Acerca de looongseek';
 
   @override
-  String get hubAboutAuthor => 'Autor original de looongseek';
+  String get hubAboutAuthor => 'Autor original (dsh-Go)';
 
   @override
   String get hubAboutWebsite => 'Sitio web personal';
@@ -18900,7 +18900,7 @@ class L10nEs extends L10n {
   String get marketInstallRefused => 'Este motor no puede instalar plugins del mercado';
 
   @override
-  String get localEnvChooseUseTitle => '¿Cómo quieres usar dsh-Go?';
+  String get localEnvChooseUseTitle => '¿Cómo quieres usar looongseek?';
 
   @override
   String get localEnvTavernTitle => 'Chatear con personajes';
@@ -20684,7 +20684,7 @@ class L10nEs extends L10n {
   String get phoneDiagnosticsSave => 'Guardar en Descargas';
 
   @override
-  String get phoneDiagnosticsSaveHint => 'Guardar en Descargas/DSH-Go';
+  String get phoneDiagnosticsSaveHint => 'Guardar en Descargas/looongseek';
 
   @override
   String get phoneDiagnosticsNote =>
@@ -22445,7 +22445,7 @@ class L10nEs extends L10n {
   String get phoneSelfCheckSaving => 'Guardando…';
 
   @override
-  String get phoneSelfCheckSaved => 'Informe guardado en Descargas/DSH-Go';
+  String get phoneSelfCheckSaved => 'Informe guardado en Descargas/looongseek';
 
   @override
   String get phoneSelfCheckSaveFailed => 'No se pudo guardar el informe.';
@@ -28919,7 +28919,7 @@ class L10nEs extends L10n {
   String get searchKwPrivacy => 'privacidad,datos,registros,compartir,estadísticas';
 
   @override
-  String get searchKwAbout => 'acerca de,versión,actualización,licencias,dsh-go';
+  String get searchKwAbout => 'acerca de,versión,actualización,licencias,looongseek';
 
   @override
   String get searchKwPhoneConfirmEntry => 'confirmación,control del teléfono,no preguntar';
@@ -33200,7 +33200,7 @@ class L10nEs extends L10n {
   String get stateProviderTokenCountInvalid => 'Introduce un número, como 128K';
 
   @override
-  String get appSlogan => 'Cuando quieras, donde quieras. ¡Solo Go!';
+  String get appSlogan => 'Cuando quieras hablar, está aquí.';
 
   @override
   String get statePasteEmpty => 'No hay texto en el portapapeles para pegar';
@@ -37848,7 +37848,7 @@ class L10nEs extends L10n {
 
   @override
   String get updateExportApkMessage =>
-      'Copia el paquete verificado en Descargas/DSH-Go para poder volver a firmarlo e instalarlo (p. ej., con MT Manager).\n\nNota: las compilaciones autofirmadas no coinciden con la firma oficial, por lo que las futuras actualizaciones desde la app mostrarán \"Las firmas no coinciden\" y requerirán firma manual.\n\nSi el sistema simplemente bloquea la instalación (p. ej., Xiaomi), prueba primero Shizuku o ADB local en \"Vía de instalación\" sin volver a firmar.';
+      'Copia el paquete verificado en Descargas/looongseek para poder volver a firmarlo e instalarlo (p. ej., con MT Manager).\n\nNota: las compilaciones autofirmadas no coinciden con la firma oficial, por lo que las futuras actualizaciones desde la app mostrarán \"Las firmas no coinciden\" y requerirán firma manual.\n\nSi el sistema simplemente bloquea la instalación (p. ej., Xiaomi), prueba primero Shizuku o ADB local en \"Vía de instalación\" sin volver a firmar.';
 
   @override
   String updateExportApkDone(String path) {

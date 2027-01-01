@@ -1,6 +1,6 @@
 // What the companion's reply text carries besides words: `[表情:开心]` and
 // `[动作:点头]` marks, written by the model as the persona asks
-// (runtime/bridge/dsh-go-bridge/cordis.patch.yml). The page shows the words and
+// (runtime/bridge/looongseek-bridge/cordis.patch.yml). The page shows the words and
 // hands the marks to the stage. Pure full-text parsing, with a reader that
 // keeps the safe prefixes of one growing Agent reply.
 

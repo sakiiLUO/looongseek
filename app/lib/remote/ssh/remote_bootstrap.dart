@@ -9,7 +9,7 @@ import 'ssh_host_config.dart';
 const remoteStateDir = r'$HOME/.dsh-app-remote';
 
 /// Independent agent-host's DSH state directory (`DEFAULT_DATA_ROOT/dsh`).
-const agentHostDshDir = r'$HOME/.dsh-go/agents/dsh';
+const agentHostDshDir = r'$HOME/.looongseek/agents/dsh';
 
 /// Marker that prefixes every structured line our scripts print, so login
 /// banners and `~/.profile` chatter can't be mistaken for results.
@@ -80,7 +80,7 @@ class RemoteProbe {
 /// the launch line.
 ///
 /// When using the default `dsh web` command and no `~/.dsh-app-remote/`
-/// instance is alive, probing also checks `~/.dsh-go/agents/dsh/` (read-only)
+/// instance is alive, probing also checks `~/.looongseek/agents/dsh/` (read-only)
 /// to reuse a healthy agent-host `dsh web` rather than starting a second engine
 /// against the same `DSH_HOME`. `stop()` and `forceRestart` only manage
 /// `~/.dsh-app-remote/`.
@@ -207,7 +207,7 @@ ours() {
   }
 
   /// Read-only probe for a live `dsh web` started by agent-host under
-  /// `~/.dsh-go/agents/dsh/`. Sets `AP` (pid) and `AU` (loopback URL) on hit.
+  /// `~/.looongseek/agents/dsh/`. Sets `AP` (pid) and `AU` (loopback URL) on hit.
   String _agentHostHelpers() {
     final aliveCheck = _windows
         // agent-host writes a Win32 PID, which MSYS kill -0 cannot see across

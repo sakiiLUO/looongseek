@@ -63,7 +63,7 @@ printf 'DSHAPP host %s\n' "$(tr -d '\n' < "$H/agents/host.json" 2>/dev/null)"
   Future<AgentHostService> start(String hash) async {
     final lines = _tagged(await _run('''
 $_findNode
-OUT=\$("\$NODE" "\$H/host/versions/$hash/bin/dsh-go-agents.js" start --json 2>&1) || fail
+OUT=\$("\$NODE" "\$H/host/versions/$hash/bin/looongseek-agents.js" start --json 2>&1) || fail
 printf 'DSHAPP host %s\\n' "\$(printf '%s\\n' "\$OUT" | tail -n 1)"
 ''', const Duration(seconds: 75)));
     return await _connectTo(lines['host']) ?? (throw const AgentHostException(AgentHostFailure.failed));
@@ -79,7 +79,7 @@ printf 'DSHAPP host %s\\n' "\$(printf '%s\\n' "\$OUT" | tail -n 1)"
     await _run('''
 $_findNode
 OUT=\$(mkdir -p "\$H/$name" && cd "\$H" && tar -xzf "$name.tgz" -C "$name" 2>&1 &&
-  "\$NODE" "\$H/$name/bin/dsh-go-agents.js" update --id ${shQuote(package.id)} 2>&1) || fail
+  "\$NODE" "\$H/$name/bin/looongseek-agents.js" update --id ${shQuote(package.id)} 2>&1) || fail
 ''', const Duration(minutes: 2));
   }
 
@@ -87,7 +87,7 @@ OUT=\$(mkdir -p "\$H/$name" && cd "\$H" && tar -xzf "$name.tgz" -C "$name" 2>&1 
   Future<void> uninstall(String hash) async {
     await _run('''
 $_findNode
-OUT=\$(cd "\$H" && "\$NODE" "\$H/host/versions/$hash/bin/dsh-go-agents.js" uninstall 2>&1) || fail
+OUT=\$(cd "\$H" && "\$NODE" "\$H/host/versions/$hash/bin/looongseek-agents.js" uninstall 2>&1) || fail
 ''', const Duration(minutes: 1));
     _connection = null;
   }
@@ -176,8 +176,8 @@ OUT=\$(cd "\$H" && "\$NODE" "\$H/host/versions/$hash/bin/dsh-go-agents.js" unins
     final windows = transport is RemotePlatformShell && (transport as RemotePlatformShell).windowsHost;
     final channel = await (transport as SshExecTransport).execute(
       windows
-          ? windowsReceiveCommand('.dsh-go', name)
-          : loginShell('umask 077; mkdir -p "\$HOME/.dsh-go" && cat > "\$HOME/.dsh-go/$name"'),
+          ? windowsReceiveCommand('.looongseek', name)
+          : loginShell('umask 077; mkdir -p "\$HOME/.looongseek" && cat > "\$HOME/.looongseek/$name"'),
     );
     final drained = Future.wait([channel.stdout.drain<void>(), channel.stderr.drain<void>()]);
     try {
@@ -197,8 +197,8 @@ OUT=\$(cd "\$H" && "\$NODE" "\$H/host/versions/$hash/bin/dsh-go-agents.js" unins
   /// and Git Bash leaves a `/c/…` argument as it is when there is a quote in it.
   static const _prelude = r'''
 umask 077
-H="$HOME/.dsh-go"
-if [ -n "$USERPROFILE" ] && command -v cygpath >/dev/null 2>&1; then H="$(cygpath -m "$USERPROFILE")/.dsh-go"; fi
+H="$HOME/.looongseek"
+if [ -n "$USERPROFILE" ] && command -v cygpath >/dev/null 2>&1; then H="$(cygpath -m "$USERPROFILE")/.looongseek"; fi
 fail() { printf '%s\n' "$OUT" | sed 's/^/DSHAPP log /'; printf 'DSHAPP failed\n'; exit 1; }
 printf 'DSHAPP ready\n'
 ''';

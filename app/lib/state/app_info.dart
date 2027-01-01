@@ -27,17 +27,17 @@ abstract final class AppInfo {
   /// Shown on the About and licence pages.
   static String get disclaimer => appL10n.stateAppDisclaimer;
 
-  /// The line under the brand mark (welcome page, 关于 dsh-go).
+  /// The line under the brand mark (welcome page, 关于 looongseek).
   static String get slogan => appL10n.appSlogan;
 
-  /// The only official download channels for DSH Go.
+  /// The only official download channels for looongseek.
   static const officialRepo = updateRepo;
   static const officialRepoHost = 'github.com/$officialRepo';
   static const officialRepoUrl = 'https://github.com/$officialRepo';
   static const officialWebsiteHost = 'go.chimneys.ai';
   static const officialWebsiteUrl = updateMirrorOrigin;
 
-  /// The original DSH Go author and their personal profiles, not project pages.
+  /// The original looongseek author and their personal profiles, not project pages.
   static const author = 'ccch1mneyyy';
   static const authorWebsiteHost = 'chimneys.ai';
   static const authorWebsiteUrl = 'https://chimneys.ai';

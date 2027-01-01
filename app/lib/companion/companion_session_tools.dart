@@ -20,7 +20,7 @@ class CompanionSessionTools {
     this._onCancelCall,
   );
 
-  static const _root = '/dsh-go/v1/companion/session-tools';
+  static const _root = '/looongseek/v1/companion/session-tools';
   // These operations run through the phone's own feature-specific adapters.
   // General device control stays with the native MCP and its SafetyGate; her
   // registered session there needs no 手机操控 switch (companion_state.dart).

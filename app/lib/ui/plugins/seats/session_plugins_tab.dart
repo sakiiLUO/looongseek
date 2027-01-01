@@ -36,13 +36,13 @@ class _NativeCanvasSeatAdapter implements NativeSlotAdapter {
   final NativeCanvas canvas;
 
   @override
-  String get id => 'dsh-go-canvas:${canvas.package}:${canvas.id}';
+  String get id => 'looongseek-canvas:${canvas.package}:${canvas.id}';
 
   @override
   Set<String> get slots => const {Slots.rightPaneTab};
 
   @override
-  bool canRender(SlotOccupant o, PluginClientInfo info) => o.cell == 'dsh-go-canvas:${canvas.id}';
+  bool canRender(SlotOccupant o, PluginClientInfo info) => o.cell == 'looongseek-canvas:${canvas.id}';
 
   @override
   NativeCoverage coverage(SlotOccupant o) => NativeCoverage.full;
@@ -63,7 +63,7 @@ final sessionPluginPlanProvider = Provider.autoDispose.family<SeatPlan, String>(
   final canvasItems = [
     for (final c in canvases)
       SeatItem.native(
-        SlotOccupant(slot: Slots.rightPaneTab, package: c.package, cell: 'dsh-go-canvas:${c.id}', label: c.title),
+        SlotOccupant(slot: Slots.rightPaneTab, package: c.package, cell: 'looongseek-canvas:${c.id}', label: c.title),
         _NativeCanvasSeatAdapter(c),
       ),
   ];

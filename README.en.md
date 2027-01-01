@@ -24,6 +24,9 @@ It is a customised build of [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (AGP
 - **An evolving persona** — a speaking style distilled from real chat logs, always present in the system prompt, switchable in Settings and updatable through conversation
 - **All upstream capabilities** — multi-provider chat, plugins and workshop, SSH / remote, Skydive background screen and phone control, six UI languages
 
+> **Attribution**: looongseek is adapted from [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (AGPL-3.0) and is not affiliated with its author or upstream project.
+> The upstream name has been replaced with looongseek in the app's own interface; it appears only in this file, the in-app About page (original author), and LICENSE / NOTICE / CHANGES.
+
 ## Features
 
 | Module | What it does |
@@ -49,10 +52,10 @@ It is a customised build of [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (AGP
 
 |  |  |
 |---|---|
-| Latest version | [v2.3.4](https://github.com/sakiiLUO/looongseek/releases/latest) |
-| APK | [looongseek-2.3.4-arm64.apk](https://github.com/sakiiLUO/looongseek/releases/download/v2.3.4/looongseek-2.3.4-arm64.apk) (~294 MB) |
+| Latest version | [v2.3.6](https://github.com/sakiiLUO/looongseek/releases/latest) |
+| APK | [looongseek-2.3.6-arm64.apk](https://github.com/sakiiLUO/looongseek/releases/download/v2.3.6/looongseek-2.3.6-arm64.apk) (~294 MB) |
 | Requirements | Android 8.0 (API 26)+, arm64-v8a |
-| SHA-256 | `b0b1569652481472f5f01ad5da0eb394999348e66791e2ba412a1871e3fbc532` |
+| SHA-256 | `e3a262cc8be040b0796c2c8db088ea7d3b775329db5378fc466a9dfcd479382b` |
 | Signing certificate | `CN=looongseek` · SHA-256 `C2:AA:17:26:27:E7:BD:7A:05:87:CE:5C:EA:F3:8F:F3:BC:D8:4B:6A:8A:00:A6:80:CC:CF:55:5D:F1:84:E7:29` |
 | Checksums | `SHA256SUMS` and `update.json` in the same release |
 
@@ -61,7 +64,7 @@ It is a customised build of [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (AGP
 3. Start chatting.
 
 > Overwrite-installing requires an APK signed with the **same key**; a different key means uninstalling (and losing app data).
-> **In-app updates**: since 2.3.4 the updater reads `update.json` from this repository's Releases and can install new versions directly. Earlier builds should install 2.3.4 manually once.
+> **In-app updates**: since 2.3.6 the updater reads `update.json` from this repository's Releases and can install new versions directly. Earlier builds should install 2.3.6 manually once.
 
 ## Build from source
 
@@ -95,7 +98,7 @@ flutter analyze
 flutter test
 
 cd ..
-./tooling/build-apk.sh --no-companion --build-name 2.3.4
+./tooling/build-apk.sh --no-companion --build-name 2.3.6
 # output: app/build/app/outputs/flutter-apk/app-arm64-release.apk
 ```
 
@@ -143,6 +146,7 @@ docs/              architecture, release and design docs (from upstream)
 |  |  |
 |---|---|
 | Base | [`ccch1mneyyy/dsh-Go`](https://github.com/ccch1mneyyy/dsh-Go) · v2.3.3 · `9a2c6fe1` |
+| Name use | Product name, icon, slogan and UI copy are looongseek's own; the upstream name is kept only as source attribution (AGPL-3.0 and nominative use) |
 | License | **AGPL-3.0**, inherited from upstream — [LICENSE](LICENSE) |
 | Changes | [CHANGES-looongseek.md](CHANGES-looongseek.md) (Chinese) |
 | Notice | [NOTICE-looongseek.md](NOTICE-looongseek.md) |

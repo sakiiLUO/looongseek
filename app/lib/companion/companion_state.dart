@@ -17,8 +17,8 @@ import '../state/sessions_state.dart';
 import 'companion_pack.dart' show companionBundledCharacterKey;
 import 'companion_screen_origins.dart';
 
-/// Full mode's preset, declared in runtime/bridge/dsh-go-bridge/cordis.patch.yml.
-const companionPresetId = 'dsh-go-companion-full';
+/// Full mode's preset, declared in runtime/bridge/looongseek-bridge/cordis.patch.yml.
+const companionPresetId = 'looongseek-companion-full';
 
 /// Reads the authoritative archived-session set from one `workspace/follow`
 /// baseline (or replace) frame on [client], then cancels the stream.

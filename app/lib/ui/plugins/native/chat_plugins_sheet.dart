@@ -58,7 +58,7 @@ abstract final class ChatPluginsMetrics {
 }
 
 /// The chat page's seven slots in page order (the header's, then the
-/// composer's): how the island stacks them (`recipes.json` `dsh-go.chat`)
+/// composer's): how the island stacks them (`recipes.json` `looongseek.chat`)
 /// and how the sources line names them.
 const chatSheetSlots = [
   Slots.headerActions,
@@ -269,7 +269,7 @@ class ChatWebPluginsPane extends ConsumerWidget {
 }
 
 /// The capsule row's id for the entry (`composer_capsules.dart`).
-const chatPluginsCapsuleId = 'dsh-go:plugins';
+const chatPluginsCapsuleId = 'looongseek:plugins';
 
 /// The web plugins' part: whose they are, then their island or the way to
 /// DSH Web.

@@ -60,7 +60,7 @@ final class AttachEffect extends NativeEffect {
 }
 
 /// v1.5 `prompt`: opens a lightweight 1–3 field modal sheet and posts the
-/// user's values back to the plugin via `POST /dsh-go/v1/invoke` with `promptId`.
+/// user's values back to the plugin via `POST /looongseek/v1/invoke` with `promptId`.
 /// Allowed only on immediate invoke answers (never static/deferred/nested).
 final class PromptEffect extends NativeEffect {
   const PromptEffect(this.effect);

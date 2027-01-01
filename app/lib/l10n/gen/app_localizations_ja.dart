@@ -4079,7 +4079,7 @@ class L10nJa extends L10n {
 
   @override
   String get androidShellAuthorizeHint =>
-      '先にShizukuをインストールして起動してから、ここをタップしてdsh-Goを承認してください。この画面を開いたり更新したりしても自動ではポップアップしません。';
+      '先にShizukuをインストールして起動してから、ここをタップしてlooongseekを承認してください。この画面を開いたり更新したりしても自動ではポップアップしません。';
 
   @override
   String get androidShellStatus => '実行状態';
@@ -6780,7 +6780,7 @@ class L10nJa extends L10n {
   String get chatOpenInDefaultApp => '既定のアプリで開く';
 
   @override
-  String get chatDownloadsFolderHint => 'ダウンロード/DSH-Go フォルダ';
+  String get chatDownloadsFolderHint => 'ダウンロード/looongseek フォルダ';
 
   @override
   String chatSavedToDownloadsPath(String path) {
@@ -8428,7 +8428,7 @@ class L10nJa extends L10n {
   String get companionMemoryUnsupported => 'このホストはまだ彼女のメモリ保存に対応していません';
 
   @override
-  String get companionMemoryUnsupportedHint => 'DSH Remoteリレーでは未対応か、このホストのdsh-goブリッジが古すぎます。';
+  String get companionMemoryUnsupportedHint => 'DSH Remoteリレーでは未対応か、このホストのlooongseekブリッジが古すぎます。';
 
   @override
   String get companionMemoryLoadFailed => '読み込めませんでした';
@@ -14439,7 +14439,7 @@ class L10nJa extends L10n {
   String get featuresExportSaveDownloads => '「ダウンロード」に保存';
 
   @override
-  String get featuresExportDownloadsHint => 'ダウンロード/DSH-Go に保存します';
+  String get featuresExportDownloadsHint => 'ダウンロード/looongseek に保存します';
 
   @override
   String get featuresExportContents => 'このチャットとサブエージェントの全記録・添付ファイルを含みます';
@@ -16490,7 +16490,7 @@ class L10nJa extends L10n {
   String get hubAbout => 'looongseek について';
 
   @override
-  String get hubAboutAuthor => 'looongseek 原作者';
+  String get hubAboutAuthor => '原作者（dsh-Go）';
 
   @override
   String get hubAboutWebsite => '個人サイト';
@@ -19618,7 +19618,7 @@ class L10nJa extends L10n {
   String get phoneDiagnosticsSave => '「ダウンロード」に保存';
 
   @override
-  String get phoneDiagnosticsSaveHint => 'ダウンロード/DSH-Go に保存';
+  String get phoneDiagnosticsSaveHint => 'ダウンロード/looongseek に保存';
 
   @override
   String get phoneDiagnosticsNote => 'バージョン・端末情報・ログ・最新のクラッシュを含みます（キーやトークンは含まれません）';
@@ -21263,7 +21263,7 @@ class L10nJa extends L10n {
   String get phoneSelfCheckSaving => '保存中…';
 
   @override
-  String get phoneSelfCheckSaved => 'レポートを ダウンロード/DSH-Go に保存しました';
+  String get phoneSelfCheckSaved => 'レポートを ダウンロード/looongseek に保存しました';
 
   @override
   String get phoneSelfCheckSaveFailed => 'レポートを保存できませんでした。';
@@ -27366,7 +27366,7 @@ class L10nJa extends L10n {
   String get searchKwPrivacy => 'プライバシー,データ,ログ,共有,統計';
 
   @override
-  String get searchKwAbout => 'アプリについて,バージョン,更新,ライセンス,dsh-go';
+  String get searchKwAbout => 'アプリについて,バージョン,更新,ライセンス,looongseek';
 
   @override
   String get searchKwPhoneConfirmEntry => '確認方法,スマホ操作,確認不要';
@@ -31373,7 +31373,7 @@ class L10nJa extends L10n {
   String get stateProviderTokenCountInvalid => '数値を入力してください（例：128K）';
 
   @override
-  String get appSlogan => 'いつでもどこでも、思い立ったらGo！';
+  String get appSlogan => '話したいとき、いつでもここに。';
 
   @override
   String get statePasteEmpty => 'クリップボードに貼り付け可能なテキストがありません';
@@ -35693,7 +35693,7 @@ class L10nJa extends L10n {
 
   @override
   String get updateExportApkMessage =>
-      '検証済みのパッケージを「ダウンロード/DSH-Go」にコピーし、MTマネージャー等で再署名インストールできるようにします。\n\n注意：自己署名は公式署名と異なるため、今後のアプリ内更新はすべて「署名不一致」となり毎回手動での再署名が必要です。\n\n単にシステムにブロックされる場合（Xiaomi端末など）は、先に「インストール経路」のShizukuまたはローカルADBをお試しください（再署名不要）。';
+      '検証済みのパッケージを「ダウンロード/looongseek」にコピーし、MTマネージャー等で再署名インストールできるようにします。\n\n注意：自己署名は公式署名と異なるため、今後のアプリ内更新はすべて「署名不一致」となり毎回手動での再署名が必要です。\n\n単にシステムにブロックされる場合（Xiaomi端末など）は、先に「インストール経路」のShizukuまたはローカルADBをお試しください（再署名不要）。';
 
   @override
   String updateExportApkDone(String path) {

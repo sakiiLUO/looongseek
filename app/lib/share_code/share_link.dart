@@ -18,7 +18,7 @@ import 'share_models.dart';
 const shareLandingUrl = '$shareHostOrigin/share/';
 
 /// Previous landing addresses that the app still reads.
-const legacyShareLandingUrls = ['$legacyShareHostOrigin/share/', 'https://ccch1mneyyy.github.io/dsh-go/share/'];
+const legacyShareLandingUrls = ['$legacyShareHostOrigin/share/', 'https://ccch1mneyyy.github.io/looongseek/share/'];
 
 /// The current landing page first, then the old ones.
 const _landingUrls = [shareLandingUrl, ...legacyShareLandingUrls];

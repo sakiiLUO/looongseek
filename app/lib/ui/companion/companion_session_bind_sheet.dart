@@ -41,7 +41,7 @@ class CompanionBindCandidate {
   }
 }
 
-/// Discovers existing `dsh-go-companion-full` sessions on [host] that can be
+/// Discovers existing `looongseek-companion-full` sessions on [host] that can be
 /// bound to [sourceKey], including archived ones. Excludes blank sessions,
 /// subagents, forks (which cannot own phone memory), and sessions currently
 /// bound to another companion on the same host.

@@ -7,7 +7,7 @@ import 'connection_state.dart';
 import 'session_control_stream.dart';
 import 'timeline_state.dart';
 
-/// The session's goal (`goal` projection of dsh-goal), when one is set.
+/// The session's goal (`goal` projection of looongseekal), when one is set.
 class SessionGoal {
   const SessionGoal({
     required this.objective,

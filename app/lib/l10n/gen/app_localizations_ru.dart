@@ -7405,7 +7405,7 @@ class L10nRu extends L10n {
   String get chatOpenInDefaultApp => 'Открыть в приложении по умолчанию';
 
   @override
-  String get chatDownloadsFolderHint => 'Папка Загрузки/DSH-Go';
+  String get chatDownloadsFolderHint => 'Папка Загрузки/looongseek';
 
   @override
   String chatSavedToDownloadsPath(String path) {
@@ -9302,7 +9302,7 @@ class L10nRu extends L10n {
   String get companionMemoryUnsupported => 'Этот хост пока не умеет хранить её память';
 
   @override
-  String get companionMemoryUnsupportedHint => 'Недоступно через реле DSH Remote или мост dsh-go на хосте устарел.';
+  String get companionMemoryUnsupportedHint => 'Недоступно через реле DSH Remote или мост looongseek на хосте устарел.';
 
   @override
   String get companionMemoryLoadFailed => 'Не удалось загрузить';
@@ -15672,7 +15672,7 @@ class L10nRu extends L10n {
   String get featuresExportSaveDownloads => 'Сохранить в «Загрузки»';
 
   @override
-  String get featuresExportDownloadsHint => 'Сохранить в Downloads/DSH-Go';
+  String get featuresExportDownloadsHint => 'Сохранить в Downloads/looongseek';
 
   @override
   String get featuresExportContents => 'Все записи и вложения из этого чата и его субагентов';
@@ -17953,7 +17953,7 @@ class L10nRu extends L10n {
   String get hubAbout => 'О looongseek';
 
   @override
-  String get hubAboutAuthor => 'Автор looongseek';
+  String get hubAboutAuthor => 'Автор оригинала (dsh-Go)';
 
   @override
   String get hubAboutWebsite => 'Личный сайт';
@@ -19451,7 +19451,7 @@ class L10nRu extends L10n {
   String get marketInstallRefused => 'Этот движок не поддерживает установку плагинов из каталога';
 
   @override
-  String get localEnvChooseUseTitle => 'Как вы хотите использовать dsh-Go?';
+  String get localEnvChooseUseTitle => 'Как вы хотите использовать looongseek?';
 
   @override
   String get localEnvTavernTitle => 'Общаться с персонажами';
@@ -21249,7 +21249,7 @@ class L10nRu extends L10n {
   String get phoneDiagnosticsSave => 'Сохранить в «Загрузки»';
 
   @override
-  String get phoneDiagnosticsSaveHint => 'Сохранить в Загрузки/DSH-Go';
+  String get phoneDiagnosticsSaveHint => 'Сохранить в Загрузки/looongseek';
 
   @override
   String get phoneDiagnosticsNote =>
@@ -23005,7 +23005,7 @@ class L10nRu extends L10n {
   String get phoneSelfCheckSaving => 'Сохранение…';
 
   @override
-  String get phoneSelfCheckSaved => 'Отчёт сохранён в Загрузки/DSH-Go';
+  String get phoneSelfCheckSaved => 'Отчёт сохранён в Загрузки/looongseek';
 
   @override
   String get phoneSelfCheckSaveFailed => 'Не удалось сохранить отчёт.';
@@ -29719,7 +29719,7 @@ class L10nRu extends L10n {
   String get searchKwPrivacy => 'приватность,данные,журналы,обмен,статистика';
 
   @override
-  String get searchKwAbout => 'о приложении,версия,обновление,лицензии,dsh-go';
+  String get searchKwAbout => 'о приложении,версия,обновление,лицензии,looongseek';
 
   @override
   String get searchKwPhoneConfirmEntry => 'подтверждение,управление телефоном,без подтверждения';
@@ -34129,7 +34129,7 @@ class L10nRu extends L10n {
   String get stateProviderTokenCountInvalid => 'Введите число, например 128K';
 
   @override
-  String get appSlogan => 'В любое время, в любом месте — просто Go!';
+  String get appSlogan => 'Захочется поговорить — оно рядом.';
 
   @override
   String get statePasteEmpty => 'В буфере обмена нет текста для вставки';
@@ -38719,7 +38719,7 @@ class L10nRu extends L10n {
 
   @override
   String get updateExportApkMessage =>
-      'Скопирует проверенный пакет в «Загрузки/DSH-Go», чтобы вы могли переподписать и установить его (например, через MT Manager).\n\nВнимание: подпись самоподписанных сборок отличается от официальной, поэтому последующие обновления в приложении будут выдавать ошибку несовпадения подписи и требовать ручной переподписи.\n\nЕсли система просто блокирует установку (например, на Xiaomi), сначала попробуйте Shizuku или локальный ADB в разделе «Способ установки» — переподпись не потребуется.';
+      'Скопирует проверенный пакет в «Загрузки/looongseek», чтобы вы могли переподписать и установить его (например, через MT Manager).\n\nВнимание: подпись самоподписанных сборок отличается от официальной, поэтому последующие обновления в приложении будут выдавать ошибку несовпадения подписи и требовать ручной переподписи.\n\nЕсли система просто блокирует установку (например, на Xiaomi), сначала попробуйте Shizuku или локальный ADB в разделе «Способ установки» — переподпись не потребуется.';
 
   @override
   String updateExportApkDone(String path) {

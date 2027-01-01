@@ -1,4 +1,4 @@
-// DSH on this computer, as the host tells it (docs/design/desktop.md, GET /dsh-go/v1/dsh):
+// DSH on this computer, as the host tells it (docs/design/desktop.md, GET /looongseek/v1/dsh):
 // whether it is installed, which version, whether it runs. It is optional: everything
 // else works without it.
 

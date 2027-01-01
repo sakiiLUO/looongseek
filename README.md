@@ -24,6 +24,9 @@
 - **可演化的人格** — 由真实聊天记录蒸馏出的说话风格，常驻系统提示；可在设置里切换作用域，并能在对话中持续补充新习惯
 - **完整的上游能力** — 多模型对话、插件与创意工坊、SSH / 远程、Skydive 后台屏与手机操控、六语界面
 
+> **改编声明**：looongseek 改编自 [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go)（AGPL-3.0），与原作者及上游项目没有隶属关系。
+> 应用界面中的上游名称已换成 looongseek；上游名称仅出现在本文件、应用内「关于」（原作者）、LICENSE / NOTICE / CHANGES 等署名与许可证文本中。
+
 ## 特性
 
 | 模块 | 说明 |
@@ -49,10 +52,10 @@
 
 |  |  |
 |---|---|
-| 最新版本 | [v2.3.4](https://github.com/sakiiLUO/looongseek/releases/latest) |
-| 安装包 | [looongseek-2.3.4-arm64.apk](https://github.com/sakiiLUO/looongseek/releases/download/v2.3.4/looongseek-2.3.4-arm64.apk)（约 294 MB） |
+| 最新版本 | [v2.3.6](https://github.com/sakiiLUO/looongseek/releases/latest) |
+| 安装包 | [looongseek-2.3.6-arm64.apk](https://github.com/sakiiLUO/looongseek/releases/download/v2.3.6/looongseek-2.3.6-arm64.apk)（约 294 MB） |
 | 系统要求 | Android 8.0（API 26）及以上，arm64-v8a |
-| SHA-256 | `b0b1569652481472f5f01ad5da0eb394999348e66791e2ba412a1871e3fbc532` |
+| SHA-256 | `e3a262cc8be040b0796c2c8db088ea7d3b775329db5378fc466a9dfcd479382b` |
 | 签名证书 | `CN=looongseek` · SHA-256 `C2:AA:17:26:27:E7:BD:7A:05:87:CE:5C:EA:F3:8F:F3:BC:D8:4B:6A:8A:00:A6:80:CC:CF:55:5D:F1:84:E7:29` |
 | 校验文件 | 同一 Release 内的 `SHA256SUMS` 与 `update.json` |
 
@@ -61,7 +64,7 @@
 3. 开始对话。
 
 > 覆盖安装请使用**同一签名**的安装包；更换签名只能卸载重装，会清掉应用数据。
-> **应用内更新**：从 2.3.4 起，「检查更新」读取本仓库 Releases 的 `update.json`，可以直接下载新版本（同一签名可覆盖安装）。更早的版本请手动下载 APK 覆盖安装一次。
+> **应用内更新**：从 2.3.6 起，「检查更新」读取本仓库 Releases 的 `update.json`，可以直接下载新版本（同一签名可覆盖安装）。更早的版本请手动下载 APK 覆盖安装一次。
 
 ## 从源码构建
 
@@ -95,7 +98,7 @@ flutter analyze
 flutter test
 
 cd ..
-./tooling/build-apk.sh --no-companion --build-name 2.3.4
+./tooling/build-apk.sh --no-companion --build-name 2.3.6
 # 产物：app/build/app/outputs/flutter-apk/app-arm64-release.apk
 ```
 
@@ -143,6 +146,7 @@ docs/              架构、发布、设计文档（沿用上游）
 | 项 | 说明 |
 |---|---|
 | 基线 | [`ccch1mneyyy/dsh-Go`](https://github.com/ccch1mneyyy/dsh-Go) · v2.3.3 · `9a2c6fe1` |
+| 名称使用 | 产品名、图标、标语与界面文案均为 looongseek 自有；上游名称仅作来源署名（依据 AGPL-3.0 及商标的指示性使用） |
 | 许可证 | 沿用上游 **AGPL-3.0**，见 [LICENSE](LICENSE) |
 | 改动记录 | [CHANGES-looongseek.md](CHANGES-looongseek.md) |
 | 声明 | [NOTICE-looongseek.md](NOTICE-looongseek.md) |

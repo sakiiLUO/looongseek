@@ -1,4 +1,4 @@
-// Bridge-backed plugin configuration (`/dsh-go/v1/plugin-config`):
+// Bridge-backed plugin configuration (`/looongseek/v1/plugin-config`):
 // lists entries, reads full forms, applies `{revision, ops}`, and routes bound
 // secrets through `credentials/*` (bare secrets are never written here).
 //

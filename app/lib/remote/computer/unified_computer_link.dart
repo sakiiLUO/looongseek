@@ -1,4 +1,4 @@
-// Unified link for a paired computer: prefers Gateway (LAN -> dsh-go-relay/1 + P2P)
+// Unified link for a paired computer: prefers Gateway (LAN -> looongseek-relay/1 + P2P)
 // and falls back automatically to the same-key DSH Remote host when Gateway is
 // unreachable (e.g. off-LAN without a custom relay).
 
@@ -16,7 +16,7 @@ import 'computer_link.dart';
 typedef FallbackRelayTarget = ({RelayBackend backend, RelayHost host});
 
 /// Smart-routing [HostLink] for a paired computer:
-/// 1. Primary: [ComputerLink] (`Gateway`: LAN -> `dsh-go-relay/1` + P2P).
+/// 1. Primary: [ComputerLink] (`Gateway`: LAN -> `looongseek-relay/1` + P2P).
 /// 2. Fallback: when primary fails its first or reconnect attempt with
 ///    [HostLinkErrorKind.unreachable] and the signed-in DSH Remote account has an
 ///    online [RelayHost] with the exact same 32-byte `identityKey` as [computerKey],

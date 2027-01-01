@@ -193,7 +193,7 @@ abstract final class Slots {
   static const pluginDetailSection = 'plugins.detail.section';
 
   /// Declarative panels (§4.3): the app's own surface, served by the bridge.
-  static const dshGoPanel = 'dsh-go.panel';
+  static const dshGoPanel = 'looongseek.panel';
 
   /// Where the app has a seat today (docs/design/plugin-seams.md):
   /// a plugin's web part anywhere else is listed under 「网页版界面」 in its
@@ -220,7 +220,7 @@ abstract final class Slots {
   /// The chat page's 「插件」 sheet: one panel island of the app's own
   /// showing all of [chatPanel] (docs/design/plugin-seams.md). Not a
   /// DSH slot: only `recipes.json` knows it.
-  static const chatSheet = 'dsh-go.chat';
+  static const chatSheet = 'looongseek.chat';
 
   /// The slots one chat-page panel island shows stacked (§3).
   static const chatPanel = [
@@ -942,8 +942,8 @@ const Map<String, SlotInfo> slotCatalog = {
     replacesShippedUi: true,
     policy: SeatPolicy.never,
   ),
-  'dsh-go.panel': SlotInfo(
-    'dsh-go.panel',
+  'looongseek.panel': SlotInfo(
+    'looongseek.panel',
     SlotKind.keyed,
     SlotScope.sessionMaybe,
     policy: SeatPolicy.p2Native,

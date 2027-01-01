@@ -170,7 +170,7 @@
   "chatSaveToDownloads": "'다운로드'에 저장",
   "chatCopyPath": "경로 복사",
   "chatOpenInDefaultApp": "기본 앱으로 열기",
-  "chatDownloadsFolderHint": "다운로드/DSH-Go 폴더",
+  "chatDownloadsFolderHint": "다운로드/looongseek 폴더",
   "chatSavedToDownloadsPath": "다운로드/{path}에 저장됨",
   "chatSavedToPath": "{path}에 저장됨",
   "chatDeliveredFiles": "파일 {count}개 전달됨",

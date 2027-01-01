@@ -4086,7 +4086,7 @@ class L10nKo extends L10n {
 
   @override
   String get androidShellAuthorizeHint =>
-      '먼저 Shizuku를 설치하고 실행한 뒤 여기를 눌러 dsh-Go를 승인하세요. 이 페이지를 열거나 새로고침해도 자동으로 팝업이 뜨지 않아요.';
+      '먼저 Shizuku를 설치하고 실행한 뒤 여기를 눌러 looongseek를 승인하세요. 이 페이지를 열거나 새로고침해도 자동으로 팝업이 뜨지 않아요.';
 
   @override
   String get androidShellStatus => '실행 상태';
@@ -6796,7 +6796,7 @@ class L10nKo extends L10n {
   String get chatOpenInDefaultApp => '기본 앱으로 열기';
 
   @override
-  String get chatDownloadsFolderHint => '다운로드/DSH-Go 폴더';
+  String get chatDownloadsFolderHint => '다운로드/looongseek 폴더';
 
   @override
   String chatSavedToDownloadsPath(String path) {
@@ -8447,7 +8447,7 @@ class L10nKo extends L10n {
   String get companionMemoryUnsupported => '이 호스트는 아직 그녀의 기억을 저장할 수 없어요';
 
   @override
-  String get companionMemoryUnsupportedHint => 'DSH Remote 중계에서는 지원되지 않거나, 이 호스트의 dsh-go 브리지가 오래되었어요.';
+  String get companionMemoryUnsupportedHint => 'DSH Remote 중계에서는 지원되지 않거나, 이 호스트의 looongseek 브리지가 오래되었어요.';
 
   @override
   String get companionMemoryLoadFailed => '불러오지 못했어요';
@@ -14466,7 +14466,7 @@ class L10nKo extends L10n {
   String get featuresExportSaveDownloads => '\'다운로드\'에 저장';
 
   @override
-  String get featuresExportDownloadsHint => '다운로드/DSH-Go 폴더에 저장해요';
+  String get featuresExportDownloadsHint => '다운로드/looongseek 폴더에 저장해요';
 
   @override
   String get featuresExportContents => '이 채팅과 서브 에이전트의 모든 기록과 첨부 파일 포함';
@@ -16518,7 +16518,7 @@ class L10nKo extends L10n {
   String get hubAbout => 'looongseek 정보';
 
   @override
-  String get hubAboutAuthor => 'looongseek 원작자';
+  String get hubAboutAuthor => '원작자 (dsh-Go)';
 
   @override
   String get hubAboutWebsite => '개인 웹사이트';
@@ -19648,7 +19648,7 @@ class L10nKo extends L10n {
   String get phoneDiagnosticsSave => '\'다운로드\'에 저장';
 
   @override
-  String get phoneDiagnosticsSaveHint => '다운로드/DSH-Go에 저장';
+  String get phoneDiagnosticsSaveHint => '다운로드/looongseek에 저장';
 
   @override
   String get phoneDiagnosticsNote => '버전, 기기 정보, 로그 및 최근 충돌 기록이 포함되며 API 키와 토큰은 제외돼요';
@@ -21298,7 +21298,7 @@ class L10nKo extends L10n {
   String get phoneSelfCheckSaving => '저장 중…';
 
   @override
-  String get phoneSelfCheckSaved => '보고서를 다운로드/DSH-Go에 저장했어요';
+  String get phoneSelfCheckSaved => '보고서를 다운로드/looongseek에 저장했어요';
 
   @override
   String get phoneSelfCheckSaveFailed => '보고서를 저장하지 못했어요.';
@@ -31427,7 +31427,7 @@ class L10nKo extends L10n {
   String get stateProviderTokenCountInvalid => '숫자를 입력해 주세요(예: 128K)';
 
   @override
-  String get appSlogan => '언제 어디서나, 가고 싶을 때 바로 Go!';
+  String get appSlogan => '말하고 싶을 때, 언제나 여기 있어.';
 
   @override
   String get statePasteEmpty => '클립보드에 붙여넣을 텍스트가 없어요';
@@ -35752,7 +35752,7 @@ class L10nKo extends L10n {
 
   @override
   String get updateExportApkMessage =>
-      '검증된 설치 파일을 \'다운로드/DSH-Go\'로 복사해 MT Manager 등으로 재서명해 설치할 수 있게 해요.\n\n참고: 자체 서명은 공식 서명과 달라 이후 앱 내 업데이트마다 \'서명 불일치\'가 발생해 매번 직접 재서명해야 해요.\n\n단순 시스템 차단(샤오미 등)이라면 재서명이 필요 없는 \'설치 경로\'의 Shizuku나 로컬 ADB를 먼저 시도해 보세요.';
+      '검증된 설치 파일을 \'다운로드/looongseek\'로 복사해 MT Manager 등으로 재서명해 설치할 수 있게 해요.\n\n참고: 자체 서명은 공식 서명과 달라 이후 앱 내 업데이트마다 \'서명 불일치\'가 발생해 매번 직접 재서명해야 해요.\n\n단순 시스템 차단(샤오미 등)이라면 재서명이 필요 없는 \'설치 경로\'의 Shizuku나 로컬 ADB를 먼저 시도해 보세요.';
 
   @override
   String updateExportApkDone(String path) {

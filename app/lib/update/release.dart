@@ -26,9 +26,9 @@ enum ApkFlavor {
   };
 }
 
-/// File name of the APK for [version] and [flavor]: `dsh-go-1.2.0-arm64.apk`.
+/// File name of the APK for [version] and [flavor]: `looongseek-1.2.0-arm64.apk`.
 /// No build number: GitHub rewrites `+` in asset names.
-String apkAssetName(AppVersion version, ApkFlavor flavor) => 'dsh-go-${version.name}-${flavor.name}.apk';
+String apkAssetName(AppVersion version, ApkFlavor flavor) => 'looongseek-${version.name}-${flavor.name}.apk';
 
 /// Asset key in `update.json` for the desktop build this one updates to.
 String get desktopAssetKey =>
@@ -42,12 +42,12 @@ String get desktopAssetKey =>
 @visibleForTesting
 String? debugDesktopAssetKey;
 
-final _apkAssetPattern = RegExp(r'^dsh-go-(.+)-(arm64|x64)\.apk$');
+final _apkAssetPattern = RegExp(r'^looongseek-(.+)-(arm64|x64)\.apk$');
 
 /// The files a release has for [desktopAssetKey], the one to prefer first.
 List<RegExp> get _desktopAssetPatterns => desktopAssetKey.startsWith('macos-')
-    ? [RegExp('^dsh-go-${RegExp.escape(desktopAssetKey)}-(.+)\\.dmg\$')]
-    : [RegExp(r'^dsh-go-windows-x64-(.+)-setup\.exe$'), RegExp(r'^dsh-go-windows-x64-(.+)\.zip$')];
+    ? [RegExp('^looongseek-${RegExp.escape(desktopAssetKey)}-(.+)\\.dmg\$')]
+    : [RegExp(r'^looongseek-windows-x64-(.+)-setup\.exe$'), RegExp(r'^looongseek-windows-x64-(.+)\.zip$')];
 
 /// What a manifest may name a file: it becomes a path in the download
 /// directory, so nothing that climbs out of it.

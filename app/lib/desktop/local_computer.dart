@@ -41,19 +41,19 @@ class LocalHostException implements Exception {
 class LocalHostPlace {
   const LocalHostPlace({required this.home, this.bundledNode, this.dataRoot, this.environment = const {}});
 
-  /// Where `.dsh-go` is.
+  /// Where `.looongseek` is.
   final Directory home;
 
   /// The Node that ships with the app (`<exe dir>/data/node/node`), when it is there.
   final String? bundledNode;
 
-  /// Overrides `<home>/.dsh-go/agents`, as `--data` does.
+  /// Overrides `<home>/.looongseek/agents`, as `--data` does.
   final Directory? dataRoot;
 
   /// Added to what the host's processes get; `HOME` and `USERPROFILE` always point at [home].
   final Map<String, String> environment;
 
-  Directory get root => Directory('${home.path}/.dsh-go');
+  Directory get root => Directory('${home.path}/.looongseek');
   Directory get data => dataRoot ?? Directory('${root.path}/agents');
 
   /// Resolves the bundled Node executable, preferring `DSH_BUNDLED_NODE` when
@@ -107,7 +107,7 @@ class LocalHost {
   String? get program => _started?.program ?? _discoveredProgram ?? place.bundledNode;
 
   String _entry(AgentHostInstalled installed) =>
-      '${place.root.path}/host/versions/${installed.hash}/bin/dsh-go-agents.js';
+      '${place.root.path}/host/versions/${installed.hash}/bin/looongseek-agents.js';
 
   /// A running host, installed and started first when there is none, and brought up to the
   /// version this app carries (it takes over itself once no agent works).
@@ -180,7 +180,7 @@ class LocalHost {
       final budget = left();
       final requestTimeout = budget < minRequest ? minRequest : budget;
       if (requestTimeout <= Duration.zero) return;
-      final response = await connection.postJson('/dsh-go/v1/agent-host', const {'action': 'stop'}, timeout: requestTimeout);
+      final response = await connection.postJson('/looongseek/v1/agent-host', const {'action': 'stop'}, timeout: requestTimeout);
       wait = response.statusCode == 200 || response.statusCode == 503;
     } on DshException {
       return;
@@ -277,7 +277,7 @@ class LocalHost {
       await file.writeAsBytes(value);
     }
     await _node(node, [
-      '${target.path}/bin/dsh-go-agents.js',
+      '${target.path}/bin/looongseek-agents.js',
       'update',
       '--id',
       package.id,
@@ -335,7 +335,7 @@ Future<void> watchGateway(
   final client = HttpClient()..autoUncompress = false;
   onCancel?.call(() => client.close(force: true));
   try {
-    final request = await client.getUrl(connection.resolve('/dsh-go/v1/gateway', const {'watch': '1'}));
+    final request = await client.getUrl(connection.resolve('/looongseek/v1/gateway', const {'watch': '1'}));
     request.headers.set('Cookie', connection.cookie!.header);
     request.headers.set('Accept', 'text/event-stream');
     request.headers.set(HttpHeaders.acceptEncodingHeader, 'identity');
@@ -475,7 +475,7 @@ class LocalComputerController extends ThisComputerController {
         }
       },
       onError: (Object error) {
-        // Older hosts without `/dsh-go/v1/remote-account` return 404: leave remoteAccount null cleanly.
+        // Older hosts without `/looongseek/v1/remote-account` return 404: leave remoteAccount null cleanly.
         if (!identical(_remoteSub, sub)) return;
         _remoteSub = null;
         if (error is DshHttpException && error.statusCode == 404) {
