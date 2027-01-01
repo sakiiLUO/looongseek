@@ -52,10 +52,10 @@
 
 |  |  |
 |---|---|
-| 最新版本 | [v2.3.6](https://github.com/sakiiLUO/looongseek/releases/latest) |
-| 安装包 | [looongseek-2.3.6-arm64.apk](https://github.com/sakiiLUO/looongseek/releases/download/v2.3.6/looongseek-2.3.6-arm64.apk)（约 294 MB） |
+| 最新版本 | [v2.3.7](https://github.com/sakiiLUO/looongseek/releases/latest) |
+| 安装包 | [looongseek-2.3.7-arm64.apk](https://github.com/sakiiLUO/looongseek/releases/download/v2.3.7/looongseek-2.3.7-arm64.apk)（约 294 MB） |
 | 系统要求 | Android 8.0（API 26）及以上，arm64-v8a |
-| SHA-256 | `e3a262cc8be040b0796c2c8db088ea7d3b775329db5378fc466a9dfcd479382b` |
+| SHA-256 | `9016b1abf03999046ab92004d1b0b996a6a60490054f073351f48cf4bb355323` |
 | 签名证书 | `CN=looongseek` · SHA-256 `C2:AA:17:26:27:E7:BD:7A:05:87:CE:5C:EA:F3:8F:F3:BC:D8:4B:6A:8A:00:A6:80:CC:CF:55:5D:F1:84:E7:29` |
 | 校验文件 | 同一 Release 内的 `SHA256SUMS` 与 `update.json` |
 
@@ -64,7 +64,7 @@
 3. 开始对话。
 
 > 覆盖安装请使用**同一签名**的安装包；更换签名只能卸载重装，会清掉应用数据。
-> **应用内更新**：从 2.3.6 起，「检查更新」读取本仓库 Releases 的 `update.json`，可以直接下载新版本（同一签名可覆盖安装）。更早的版本请手动下载 APK 覆盖安装一次。
+> **应用内更新**：从 2.3.7 起，「检查更新」读取本仓库 Releases 的 `update.json`，可以直接下载新版本（同一签名可覆盖安装）。更早的版本请手动下载 APK 覆盖安装一次。
 
 ## 从源码构建
 
@@ -98,7 +98,7 @@ flutter analyze
 flutter test
 
 cd ..
-./tooling/build-apk.sh --no-companion --build-name 2.3.6
+./tooling/build-apk.sh --no-companion --build-name 2.3.7
 # 产物：app/build/app/outputs/flutter-apk/app-arm64-release.apk
 ```
 

@@ -52,10 +52,10 @@ It is a customised build of [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (AGP
 
 |  |  |
 |---|---|
-| Latest version | [v2.3.6](https://github.com/sakiiLUO/looongseek/releases/latest) |
-| APK | [looongseek-2.3.6-arm64.apk](https://github.com/sakiiLUO/looongseek/releases/download/v2.3.6/looongseek-2.3.6-arm64.apk) (~294 MB) |
+| Latest version | [v2.3.7](https://github.com/sakiiLUO/looongseek/releases/latest) |
+| APK | [looongseek-2.3.7-arm64.apk](https://github.com/sakiiLUO/looongseek/releases/download/v2.3.7/looongseek-2.3.7-arm64.apk) (~294 MB) |
 | Requirements | Android 8.0 (API 26)+, arm64-v8a |
-| SHA-256 | `e3a262cc8be040b0796c2c8db088ea7d3b775329db5378fc466a9dfcd479382b` |
+| SHA-256 | `9016b1abf03999046ab92004d1b0b996a6a60490054f073351f48cf4bb355323` |
 | Signing certificate | `CN=looongseek` · SHA-256 `C2:AA:17:26:27:E7:BD:7A:05:87:CE:5C:EA:F3:8F:F3:BC:D8:4B:6A:8A:00:A6:80:CC:CF:55:5D:F1:84:E7:29` |
 | Checksums | `SHA256SUMS` and `update.json` in the same release |
 
@@ -64,7 +64,7 @@ It is a customised build of [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (AGP
 3. Start chatting.
 
 > Overwrite-installing requires an APK signed with the **same key**; a different key means uninstalling (and losing app data).
-> **In-app updates**: since 2.3.6 the updater reads `update.json` from this repository's Releases and can install new versions directly. Earlier builds should install 2.3.6 manually once.
+> **In-app updates**: since 2.3.7 the updater reads `update.json` from this repository's Releases and can install new versions directly. Earlier builds should install 2.3.7 manually once.
 
 ## Build from source
 
@@ -98,7 +98,7 @@ flutter analyze
 flutter test
 
 cd ..
-./tooling/build-apk.sh --no-companion --build-name 2.3.6
+./tooling/build-apk.sh --no-companion --build-name 2.3.7
 # output: app/build/app/outputs/flutter-apk/app-arm64-release.apk
 ```
 

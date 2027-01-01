@@ -93,7 +93,8 @@
 - 「只在伙伴小屋生效」在 2.3.3 里改为**提示层作用域**（人格仍写进 AGENTS.md，附「只在小屋闲聊使用」
   指令），因为上游把伴侣人格拆到了 7 处调用
 
-## 2.3.5 品牌清理（2027-01-01）
+## 2.3.5–2.3.7 品牌清理（2027-01-01）
+
 
 把产品层面残留的上游名称与标识换成 looongseek，同时保留 AGPL 要求的署名。
 
@@ -106,3 +107,10 @@
 - 未改动的内部标识：`dshgo://` scheme、`/dsh-go/v1/...` 协议路径、preset id、Kotlin/Dart 包名、`$DSH_HOME` 等运行目录
 - 未改动的上游功能/服务名：DSH（引擎）、DSH Remote（上游远程服务）、插件市场等
 - 保留的署名：关于页「原作者（dsh-Go）」+ 作者链接、README、NOTICE-looongseek.md、LICENSE、CHANGES
+### 2.3.6 / 2.3.7 补漏
+
+- `packages/dsh_remote` 配对错误文案 "not a DSH Go pairing code" → looongseek
+- 内置技能文档 `docs/guide/`（28 个文件）与随包下发的 `app/assets/skills/`（guide / support / pet-theme）：显示名改为 looongseek，`guide_sync.py` 重新生成并通过 `--check`
+- `app/assets/tavern/sample_innkeeper.json` 的 creator / creator_notes 改名
+- `app/assets/whale_island/index.html` 里的显示名 → looongseek
+- 2.3.6 与 2.3.7 除上述文案外与 2.3.5 一致
