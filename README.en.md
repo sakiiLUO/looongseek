@@ -44,7 +44,21 @@ It is a customised build of [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (AGP
 ## Preview
 
 <p align="center">
-  <img src="docs/assets/readme/looong.png" width="210" alt="the looong desktop pet" />
+  <img src="docs/assets/liquid-glass/light.png" width="260" alt="Liquid Glass light" />
+  &nbsp;
+  <img src="docs/assets/liquid-glass/dark.png" width="260" alt="Liquid Glass dark" />
+  <br/>
+  <sub>Liquid Glass 3.0 — light / dark materials: Glass Light · Medium · Strong (<a href="docs/liquid-glass.md">spec</a>, Chinese)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/assets/liquid-glass/screens-mist.png" width="820" alt="real screens: chat, settings, drawer" />
+  <br/>
+  <sub>Real screens: chat, settings and drawer (light / dark)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/assets/readme/looong.png" width="170" alt="the looong desktop pet" />
   <br/>
   <sub><b>looong</b> — six poses, reacts to the conversation, swing it by its ear</sub>
 </p>

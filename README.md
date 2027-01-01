@@ -44,7 +44,21 @@
 ## 预览
 
 <p align="center">
-  <img src="docs/assets/readme/looong.png" width="210" alt="桌宠 looong" />
+  <img src="docs/assets/liquid-glass/light.png" width="260" alt="Liquid Glass 浅色" />
+  &nbsp;
+  <img src="docs/assets/liquid-glass/dark.png" width="260" alt="Liquid Glass 深色" />
+  <br/>
+  <sub>Liquid Glass 3.0 —— 浅色 / 深色材质：Glass Light · Medium · Strong（<a href="docs/liquid-glass.md">设计规范</a>）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/assets/liquid-glass/screens-mist.png" width="820" alt="聊天 / 设置 / 抽屉 的真实渲染" />
+  <br/>
+  <sub>真实界面渲染：聊天、设置、抽屉（浅色 / 深色）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/assets/readme/looong.png" width="170" alt="桌宠 looong" />
   <br/>
   <sub>桌宠 <b>looong</b> —— 6 个姿势，随对话状态切换，可以拖着晃</sub>
 </p>
